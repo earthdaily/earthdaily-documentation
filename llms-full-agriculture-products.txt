@@ -1,0 +1,1267 @@
+# EarthDaily documentation — Agriculture > PRODUCTS
+
+> Everything you need to know to master EarthDaily services
+
+EarthDaily Analytics provides satellite imagery and geospatial analytics for agriculture, insurance, and environmental monitoring. For a full overview of EarthDaily's products and services, visit [earthdaily.com](https://earthdaily.com).
+
+
+## Index
+URL: https://docs.earthdaily.com/agro/crop-signals/
+Keywords: Crop Signals, agricultural data API, field boundaries, vegetation time series, crop identification, STAC, weather data, embedded analytics
+
+## 🛰️ Crop Signals
+
+***Never miss a signal***
+
+Crop Signals is EarthDaily's agricultural data layer for organizations that put our data or analytics inside something they own: a platform, a model, a pricing engine or a data product. You get calibrated imagery, field primitives, weather and vegetation analytics through APIs and STAC, without building or staffing an Earth observation pipeline of your own.
+
+## 🎯 The problem it solves
+
+Users of a farm management platform, a risk model or a trading model expect field intelligence. Delivering it in-house means ingesting imagery, masking cloud, calibrating sensors and keeping the feed running through the season, work that your customers never see. When that feed has a gap, the gap lands on your customers. Crop Signals takes the pipeline off your roadmap so your team can spend its time on the product it sells.
+
+## 🗝️ Two ways to use it
+
+-   :material-database-cog:{ .lg .middle } __Build on the data__
+
+    ---
+
+    For data science and analytics teams that want primitives and usage rights, not an application. Access collections, mosaics, field boundaries, weather and vegetation indices, then build your own models on them.
+
+-   :material-application-brackets:{ .lg .middle } __Embed a finished analytic__
+
+    ---
+
+    For platform product teams that want a calibrated analytic inside their own interface, under their own brand. Deliver vegetation time series and index maps to your users without exposing the pipeline behind them.
+
+## 👥 Who it's for
+
+- **Product and engineering teams** at digital agriculture software vendors and farm management platforms
+- **Digital and data teams** at input manufacturers, cooperatives and equipment makers
+- **Product and data teams** at weather-station networks and agricultural data providers
+- **Digital product teams** at irrigation equipment makers with scheduling platforms
+- **Analytics teams** at insurers, reinsurers, agricultural lenders and fintechs
+- **Quantitative research teams** at commodity trading firms
+- **Breeding and data science teams** at seed and genetics companies
+- **Data partnership teams** at data redistributors and market data terminals
+
+## 📦 What's included
+
+-   :material-map-search:{ .lg .middle } __Crop identification__
+
+    ---
+
+    In-season crop type classification at national scale, delivered as crop masks and field-level crop history.
+
+    [:octicons-arrow-right-24: Crop identification](../cropid/index.md)
+
+-   :material-vector-square:{ .lg .middle } __Field boundaries__
+
+    ---
+
+    Create fields automatically from a point, or draw them from a boundary selection layer.
+
+    [:octicons-arrow-right-24: Field boundaries](../digital_ag/Field_boundaries.md)
+
+-   :material-chart-timeline-variant:{ .lg .middle } __Field maps and time series__
+
+    ---
+
+    Vegetation indices and biophysical variables as maps and as time series from pixel to field.
+
+    [:octicons-arrow-right-24: Field maps and time series](../digital_ag/Field_level_ts_map_weather.md)
+
+-   :material-layers-outline:{ .lg .middle } __Crop layer access__
+
+    ---
+
+    Public and private crop mask layers through a STAC API.
+
+    [:octicons-arrow-right-24: Crop layer access](../cropid/CropMask_Access_through_EDS_v11092025.md)
+
+## 🛠️ Analytics in this product
+
+| Layer | Analytic |
+|-------|----------|
+| Weather and climate | [Weather](../library/Weather.md) · [Regional Monitoring](../library/Regional_Monitoring.md) |
+| Field primitives | [Automated field borders](../library/Automatic_Field_Borders.md) · [Crop id API](../library/FieldLevel_CropMask_API_v11092025.md) |
+| Vegetation analytics | [Vegetation Time Series](../library/Vegetation_time_series.md) · [Field maps: principles](../library/Field%20Level%20Maps.md) · [Field maps: map types](../library/Map-types.md) |
+
+All analytics are listed in the [API Reference](../library/Api_reference.md).
+
+## 🗂️ Data collections
+
+Crop Signals also gives access to the imagery the analytics are built on:
+
+- [EarthDaily Constellation](../../data/edc-product-introduction.md)
+- [AI Ready Mosaics](../../data/collections/ai-ready-mosaics.md)
+- [Sentinel-2](../../data/collections/sentinel-2.md), [Landsat](../../data/collections/landsat.md) and [Venus](../../data/collections/venus.md)
+- [EDA Cloud Masks](../../data/collections/cloudmasks.md)
+- [Sentinel-1](../../data/collections/sentinel-1.md), a radar collection that complements optical imagery through persistent cloud cover
+
+## 🗺️ Coverage
+
+Collections, mosaics, weather and vegetation analytics are global wherever imagery exists. Automated field borders are available in the US, Brazil and France. Crop identification coverage is listed by country on the [crop identification](../cropid/index.md) pages.
+
+## 📥 Delivery
+
+Crop Signals is delivered through APIs and STAC, so it fits into your own ingestion and serving stack. Python users can start with the [earthdaily-agriculture package](../earthdaily-agriculture-client/index.md).
+
+---
+
+## Index
+URL: https://docs.earthdaily.com/agro/cropid/
+Keywords: crop classification, satellite imagery, AI crop mapping, STAC catalog, field-level API, crop mask, food security
+
+## 🗺️ Get real-time crop classification at scale
+
+Traditionally, accurate and timely crop mapping has come at a high cost. Field surveys, farmer reports, and manual sampling methods provide precise data—but they are time-consuming, expensive to scale, and often lag behind the pace of market or agro-climatic events. By the time insights reach decision-makers, key opportunities may already be missed—or decisions are made without a full picture of what’s happening in the field. Today, that model is changing.
+
+EarthDaily's Crop Classification product combines satellite imagery, weather data, and advanced AI models to accurately detect what crops are planted and where—all during the active growing season, at national scale.
+
+This breakthrough enables a new standard of crop intelligence that is:
+
+* **Timely available** – Crop masks are provided during the growing season, not months after harvest  
+* **Scalable** – Covering millions of hectares with consistent accuracy  
+* **Cost-efficient** – Eliminating the need for large-scale field surveys  
+* **Seamless** – Accessible through APIs and ready for integration into your business workflows  
+
+Whether you are forecasting crop supply, managing agricultural risk, or optimizing procurement strategies, our solution brings unprecedented scale and efficiency to understanding what’s growing—across regions or entire countries.
+
+ 
+
+## 👥 Target audience
+EarthDaily has designed this product for organizations that need timely, accurate, and scalable agricultural intelligence—and have the technical capacity to integrate data via APIs:
+
+- **AgTech Companies & Platforms**  
+Power digital farming tools, agronomic models, and targeted crop-specific advice for mid-season decisions.
+
+- **Commodity Traders & Analysts**  
+Improve crop acreage estimation, optimize sourcing strategies, and gain early signals of supply shifts for major crops.
+
+- **Food & Beverage Corporates**  
+Enhance supply chain transparency, support ESG commitments, and improve seasonal planning and procurement.
+
+- **Insurance & Risk Management Firms**  
+Accurately assess crop exposure, monitor planting declarations, and model risk with spatially consistent datasets.
+
+- **Governments & Policy Institutions**  
+Support national food security assessments, subsidy programs, and environmental monitoring efforts.
+
+## 🌎 Geographic coverage and crops
+
+Crop Identification is currently available for the **United States** and **Brazil**, covering key agricultural regions and focusing on the main row crops grown in each country.  
+
+Crop mask layers are generated and updated during the active growing season, providing near-real-time visibility into crop distribution as the season progresses.
+
+Coverage includes crops such as:
+
+* **USA:** Corn, Soybean, Wheat, Cotton  
+* **Brazil:** Soybean, Corn (first and second seasons), Sugarcane, Cotton, Wheat and Rice  
+* **France:** Winter wheat, Barley, Oil Seed Rape, Corn, Sunflower and Sugarbeet
+* **Germany:** Winter wheat, Barley, Oil Seed Rape, Corn and Sugarbeet
+* **UK:** Winter wheat, Barley, and Oil Seed Rape
+* **Canada:** Corn, Hay/pasture, and Soybean (Rapeseed/Canola, Spring Wheat, Spring Barley in the future)
+
+Additional countries and crops can be supported upon request or as part of our product roadmap. [Contact us](https://earthdaily.com/contact) to learn more.
+
+## 🔧 Flexible delivery to fit your workflow
+
+Crop Identification is designed for seamless integration into your operations, offering two delivery mechanisms to match your needs:
+
+- **API Access to Crop Mask Layers (via STAC Catalog)**  
+Query spatially and temporally indexed crop masks through our API, fully referenced in a SpatioTemporal Asset Catalog (STAC). Ideal for applications that require pre-processed crop masks over large areas in standard geospatial formats (e.g., GeoTIFF).
+
+- **API Access to Field-Level Information**  
+Retrieve crop type predictions linked to individual field boundaries, enabling precise, field-level intelligence. Suitable for systems that work with known field geometries ([Automated field boundaries](https://docs.earthdaily.com/agro/library/Automatic_Field_Borders/) are also available)
+
+No matter your architecture or scale, our flexible delivery options make it easy to bring timely, accurate crop intelligence into your existing workflows.
+
+Explore further details in our [API Documentation](https://docs.earthdaily.com/agro/library/FieldLevel_CropMask_API_v11092025/).
+
+## ❓ FAQ
+
+    We use optical and SAR satellite data to detect which crop is growing on every plot of land.
+    
+
+    Soybean in Brazil: F1-score > 0.95
+    Corn in the USA Corn Belt: F1-score > 0.95
+    Discover more in the dedicated Countries pages.
+
+    Yes, we deliver crop classification data 6 to 12 months before local agencies.
+
+---
+
+## US
+URL: https://docs.earthdaily.com/agro/cropid/crop_identification_US_v11092025/
+Keywords: US crop identification, corn, soybean, winter wheat, cotton, Corn Belt, USDA
+
+## 🌎 Available across the United States
+
+The **EarthDaily Crop Identification** product is fully operational across the entire U.S., providing in-season crop classification at **national scale**. From the Corn Belt to the Mississippi Delta and the Great Plains, it delivers **timely, consistent, and high-resolution insights** into crop distribution—supporting critical decisions in one of the world’s largest agricultural producers.
+
+Coverage includes key row crops such as **Corn, Soybean, Winter Wheat, Spring Wheat, and Cotton**.
+
+Additional crops can be supported upon request or as part of our product roadmap.
+
+- 
+-  
+
+## 📤 In-season deliveries
+
+Crop classification layers are delivered **during the growing season**, with progressive updates that incorporate the latest satellite imagery and weather-adjusted model outputs.
+
+**Delivery schedule:**
+
+* June 22nd
+* July 22nd 
+
+Additional delivery dates can be added upon request. This cadence enables organizations to track acreage distribution and refine supply outlooks as the season advances.
+
+## 🎯 Model performance
+
+Our AI models deliver **high accuracy for major U.S. row crops**. Below are the typical **F1 score ranges** achieved under operational conditions:
+
+- **Corn:** 0.85 – 0.90  
+- **Soybean:** 0.85 – 0.90  
+- **Winter Wheat:** 0.75 – 0.80  
+- **Spring Wheat:** 0.75 – 0.80  
+- **Cotton:** 0.70 – 0.75  
+
+## 🗺️ Historical layers
+
+To support long-term analysis, we provide **historical crop classification layers starting from 2008** using public USDA datasets. All layers are referenced in one place for convenience, enabling seamless analysis of historical trends, crop rotations, and year-over-year changes — without the need to manage multiple data sources.  
+
+## 🔧 Flexible delivery options
+
+The product is designed for seamless integration into your workflows, with two API-based delivery mechanisms:
+
+- **Crop Mask API (STAC):** Access spatially indexed, pre-processed crop maps in standard geospatial formats such as GeoTIFF—ideal for large-area analysis.  
+- **Field-Level API:** Retrieve crop type predictions linked to known field boundaries for precision use at the farm or parcel level.  
+
+Both options are **scalable, reliable, and built to fit directly into your data pipeline**.  
+
+Explore full technical specifications in our [API Documentation](../library/FieldLevel_CropMask_API_v11092025.md/).
+
+## ❓ FAQ
+
+    Corn, Soybean, Winter Wheat, Spring Wheat, and Cotton.
+
+    F1 scores range from **0.70 (Cotton)** to **>0.85 (Corn, Soybean)**, based on validated in-season performance.
+    
+
+    Twice per cropping season, with progressive refinement as more satellite imagery is collected.
+ 
+
+    Yes, historical data is available from **2008 onward**.
+    
+
+    Coverage spans the **entire country**.
+
+    You can request access to selected states as needed.
+
+---
+
+## Canada
+URL: https://docs.earthdaily.com/agro/cropid/crop_identification_Canada/
+Keywords: Canada crop identification, corn, soybean, spring wheat, canola, spring barley
+
+## 🌎 Available across Canada
+
+The **EarthDaily Crop Identification** product is fully operational across the growing regions of Canada, providing in-season crop classification for major crops. From Ontario to the Great Plains, it delivers **timely, consistent, and high-resolution insights** into crop distribution—supporting critical decisions in one of the world’s largest agricultural producers.
+
+Coverage includes key crops such as **Corn, Hay/pasture, and Soybean**. With the addition of **Rapeseed/Canola, Spring Wheat, Spring Barley** in an upcoming release.
+
+Additional crops can be supported upon request or as part of our product roadmap.
+
+## 📤 In-season deliveries
+
+Crop classification layers are delivered **during the growing season**, with progressive updates that incorporate the latest satellite imagery and weather-adjusted model outputs.
+
+**Delivery schedule:**
+
+* July 15th (in-season)
+* September 30th (end of season)
+
+Additional delivery dates can be added upon request. This cadence enables organizations to track acreage distribution and refine supply outlooks as the season advances.
+
+## 🎯 Model performance
+
+Our AI models deliver the following accuracy ranges by crop type and time of season, represented by an **F1 score** as follows. Below are results achieved after rigorous cross-validation evaluation over 6 years (2019-2025). In-season scores are the lower end of the range and end of season scores reflect higher accuracy.
+
+- **Corn:** 0.78-0.88
+- **Barley:** 0.38-0.54
+- **Canola:** 0.77-0.84
+- **Spring Wheat:** 0.67-0.72
+- **Winter Wheat:** 0.70-0.73
+- **Soybean:** 0.71-0.86
+- **Hay/pasture:** 0.84-0.86
+
+## 🗺️ Historical layers
+
+To support long-term analysis, we provide **historical crop classification layers starting from 2019** using public ACI datasets. All layers are referenced in one place for convenience, enabling seamless analysis of historical trends, crop rotations, and year-over-year changes — without the need to manage multiple data sources.  
+
+## 🔧 Flexible delivery options
+
+The product is designed for seamless integration into your workflows, with two API-based delivery mechanisms:
+
+- **EarthData Store API (STAC):** Access spatially indexed, pre-processed crop maps in standard geospatial formats such as GeoTIFF—ideal for large-area analysis.  
+- **Field-Level API:** Retrieve crop type predictions linked to known field boundaries for precision use at the farm or parcel level.  
+
+Both options are **scalable, reliable, and built to fit directly into your data pipeline**.  
+
+Explore full technical specifications in our [API Documentation](../library/FieldLevel_CropMask_API_v11092025.md/).
+
+## ❓ FAQ
+
+    Corn, Hay/pasture, and Soybean. In the next 2026 release: Spring Wheat, Spring Barley, Canola/Rapeseed.
+
+    F1 scores range from 0.82 - 0.85, based on validated in-season performance.
+    
+
+    Twice per cropping season, with progressive refinement as more satellite imagery is collected.
+ 
+
+    Yes, historical data is available from **2019 onward**.
+    
+
+    Coverage spans the major growing regions of Ontario, Manitoba, Alberta, and Saskatchewan.
+
+    You can request access to selected provinces or regions as needed.
+
+---
+
+## Brazil
+URL: https://docs.earthdaily.com/agro/cropid/crop_identification_Brazil_v11092025/
+Keywords: Brazil crop classification, soybean, corn, Safrinha, cotton, rice, Mato Grosso, Parana
+
+## 🌍 Available across Brazil’s major agricultural zones
+
+EarthDaily Crop Identification product delivers accurate, in-season crop classification at national scale, covering Brazil’s agricultural regions.
+From **Mato Grosso to Paraná**, and spanning both **Safra** and **Safrinha** cycles, the product provides near real-time visibility into what’s growing—supporting critical decisions in one of the world’s largest and most dynamic agricultural economies.
+
+**Covered crops include:**  
+- **Safra Season:** Soybean, First Corn, Sugarcane, Cotton, and Rice  
+- **Safrinha Season:** Second Corn, Sugarcane, Cotton, and Winter Wheat  
+
+Additional crops can be supported upon request or as part of our product roadmap.
+
+- 
+- 
+
+## ⌛ In-season deliveries
+
+To support timely decisions throughout the growing season, crop classification layers are delivered in **two stages per cropping cycle**. This phased approach provides progressively refined insights as new satellite and weather data become available.
+
+**Delivery schedule:**
+
+* **Safra Season:**
+    - March 7th
+    - June 7th
+* **Safrinha Season:**
+    - June 7th
+    - August 7th
+
+Each delivery reflects the most recent satellite imagery and model outputs, ensuring increasing accuracy as the season progresses.
+
+## 🎯 Model performance
+
+Our AI models deliver **high accuracy** for major row crops. Below are the typical **F1 score ranges** achieved under operational conditions:
+
+- **Soybean:** > 0.95  
+- **1st Corn (Safra):** 0.85 – 0.90  
+- **2nd Corn (Safrinha):** 0.90 – 0.95  
+- **Sugarcane:** 0.80 – 0.85  
+- **Rice:** 0.85 – 0.90  
+- **Cotton:** 0.60 – 0.70  
+- **Wheat:** 0.85 – 0.90  
+
+## 📅 Historical layers
+
+Historical crop classification layers are available starting from **2019**. These datasets support model training, historical crop rotation analysis, and robust year-over-year comparisons—enabling more informed long-term planning.
+
+## 🔧 Flexible delivery options
+
+Our Crop Identification product is designed for seamless integration into your existing systems, with two delivery options via API:
+
+- **Crop Mask API (STAC):** Access spatially indexed, pre-processed crop maps in standard geospatial formats such as GeoTIFF—ideal for large-area analysis.  
+- **Field-Level API:** Retrieve crop type predictions linked to known field boundaries for precision use at the farm or parcel level.
+
+Both options are scalable, reliable, and built to fit directly into your data pipeline.  
+Explore full technical specifications in our [API Documentation](../library/FieldLevel_CropMask_API_v11092025.md/).
+
+## ❓ FAQ
+
+    Soybean, Corn (Safra and Safrinha), Sugarcane, Cotton, Wheat, and Rice.
+
+    F1 scores range from 0.60 (cotton) to >0.95 (soybean), based on validated in-season performance.
+
+    Twice per cropping season, with progressive refinement as more satellite imagery is collected.
+
+    Yes, historical data is available from 2019 onward.
+
+    Key agricultural zones including Mato Grosso, Paraná, Goiás, Bahia, and others.
+
+---
+
+## Western Europe
+URL: https://docs.earthdaily.com/agro/cropid/crop_identification_France_Germany_v11092025/
+Keywords: France crop identification, Germany crop identification, winter wheat, rapeseed, barley, corn, sugar beet
+
+## 🌍 Available across France, UK & Germany
+
+The EarthDaily Crop Identification product is fully operational across **France, UK and Germany**, providing in-season crop classification at national scale. From the Beauce plains to Bavaria, the solution delivers timely, consistent, and high-resolution insights into crop distribution—supporting decision-making in three of Europe’s largest and most diverse agricultural producers.
+
+**Covered crops are as follows:**
+
+| France |   UK   | Germany |
+|--------|---------|---------|
+| Winter Wheat | Winter Wheat | Winter Wheat |
+| Spring Barley | Spring Barley | Spring Barley |
+| Winter Barley | Winter Barley | Winter Barley |
+| Rapeseed | Rapeseed | Rapeseed |
+| Corn |  | Corn |
+| Sugar Beet |  | Sugar Beet |
+| Sunflower |  |  |
+
+Additional crops can be supported upon request or as part of our product roadmap.
+
+- 
+-  
+
+## ⌛ In-season deliveries
+
+Crop Identification layers are updated progressively throughout the growing season, enabling early and reliable identification of crop types. It is designed for in‑season decision making, not just post‑harvest analysis.  
+
+**Delivery schedule:**
+
+* March 22nd – Winter crops development​
+* July 7th – Spring crops development & Winter crops update​
+* Sept 7th – End of Season evaluation
+
+Additional delivery dates can be added upon request. These in-season deliveries enable monitoring of planted areas, detection of acreage variations, and dynamic adjustment of supply and production forecasts.
+
+## 🎯 Model performance
+
+Our AI models deliver high accuracy across major crops in both France and Germany. Typical F1 score ranges under operational conditions are:
+
+| France |   UK   | Germany |
+|--------|---------|---------|
+| Winter Wheat: 0.71-0.92 | Winter Wheat: 0.76-0.90 | Winter Wheat: 0.75-0.80 |
+| Spring Barley: 0.78-0.81 | Spring Barley: 0.76 | Spring Barley: 0.56 |
+| Winter Barley: 0.66-0.9 | Winter Barley: 0.69-0.86 | Winter Barley: 0.88 |
+| Rapeseed: 0.9-0.97 | Rapeseed: 0.86-0.93 | Rapeseed: 0.97 |
+| Corn: 0.85-0.95 |   | Corn: 0.91 |
+| Sugar Beet: 0.81-0.94 |  | Sugar Beet: 0.85 |
+| Sunflower: 0.62-0.88 |  |  |
+
+## 📅 Historical layers
+
+To support long-term analysis, we provide historical crop classification layers starting from **2019**, leveraging public EU datasets. Centralizing all layers simplifies the analysis of crop rotations, land-use patterns, and annual changes, creating reliable historical coverage where none is available.
+
+## 🔧 Flexible delivery options
+
+Our product is designed for easy integration into your workflows, with two API-based delivery mechanisms:  
+
+- **Crop Mask API (STAC):** Access spatially indexed, pre-processed crop maps in standard geospatial formats (GeoTIFF). Ideal for national or regional-scale analysis.  
+- **Field-Level API:** Retrieve crop type predictions linked to known field boundaries for precision use cases at parcel level.  
+
+Both options are scalable, reliable, and built to fit directly into your data pipeline.  
+Explore full technical specifications in our [API Documentation](../library/FieldLevel_CropMask_API_v11092025.md/).
+
+## ❓ FAQ
+
+    - France: Winter Wheat, Spring Barley, Winter Barley, Rapeseed, Corn, Sunflower, Sugar Beet
+    - UK: Winter Wheat, Spring Barley, Winter Barley, Rapeseed
+    - Germany: Winter Wheat, Spring Barley, Winter Barley, Rapeseed, Corn, Sugar Beet
+
+    F1 scores range from 0.56 (Spring Barley) to >0.97 (Rapeseed), validated under in-season conditions.
+ 
+
+    3 deliveries are scheduled during the 2026 season: March 21st, July 7th, and September 7th.
+
+    Yes, historical layers are available from 2019 onward. 
+
+    The coverage spans the entire territories of France, UK and Germany.
+
+---
+
+## Crop layer access
+URL: https://docs.earthdaily.com/agro/cropid/CropMask_Access_through_EDS_v11092025/
+Keywords: crop mask API, STAC, GeoTIFF, Cropland Data Layer, EarthDaily Data Store, authentication, crop classification
+
+## 🗺️ Crop mask API (STAC) documentation
+
+The Crop Mask API provides access to **public** and **private crop mask layers**. These datasets can be used for agricultural monitoring, land classification, and crop analytics.  
+
+The API is built on top of the **EarthDaily platform** and follows the [STAC (SpatioTemporal Asset Catalog)](https://stacspec.org/) standard.
+
+## 🔐 Authentication
+
+- **Endpoint:**  
+  `POST https://api.earthdaily.com/account_management/v1/authentication/api_tokens/exchange`  
+
+- **Request Body:**  
+  JSON containing your `EDS_CLIENT_ID` and `EDS_SECRET`.  
+
+- **Response:**  
+  JSON object with an `access_token`, used in subsequent requests via:  
+  ```
+  Authorization: Bearer 
+  ```
+
+## 📚 Collections
+
+- **Public Crop Mask** → `public-crop-mask`  
+   
+    The following crop mask layers are referenced on the STAC Catalog from Earthdaily Data Store
+    - **Cropland Data Layer (CDL)**, a product from United States Department of Agriculture (USDA) National Agricultural Statistics Service (NASS). The CDL is an annual raster, geo-referenced, crop-specific land cover data layer produced using satellite imagery and extensive agricultural ground reference data. For more information, visit the [Cropland Data Layer homepage](https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php).
+
+    - **Registre Parcellaire Graphique (RPG)**, a product from the French Ministry of Agriculture and Food Sovereignty. The RPG is an annual, vector-based, geo-referenced dataset that describes the agricultural parcels declared by farmers in the context of the European Union’s Common Agricultural Policy (CAP). It provides detailed crop type information at the parcel level. For more information, visit the [RPG portal](geoservices.ign.fr/documentation/donnees/vecteur/rpg).
+
+    - **Crop Type Map (CTM)**, a product provided by the German Aerospace Center (DLR). The CTM is a raster, geo-referenced dataset generated from satellite imagery (such as Sentinel-2) using advanced classification algorithms. It provides annual information on crop type distribution at field level. For more information, visit the [DLR website](https://www.dlr.de/en/latest/news/2024/these-crops-grow-in-germany-six-year-analysis).
+
+  All layers are referenced in one place for convenience, enabling seamless analysis of historical trends, crop rotations, and year-over-year changes — without the need to manage multiple data sources.  
+
+- **Private Crop Mask (EDAgro Analytics)** → `edagro-analytics-crops-layer`  
+
+  The **private collection** contains crop mask layers computed **during the growing season**, enabling enabling data-driven decisions based on crop-specific analytics. 
+
+## 🔍 Search for crop mask items
+
+**Endpoint:**  
+  `GET https://api.earthdaily.com/platform/v1/stac/search`  
+
+**Parameters:**  
+  - `collections` → The collection ID (e.g., `edagro-analytics-crops-layer`)  
+  - `bbox` → Bounding box filter `[minLon, minLat, maxLon, maxLat]`  
+  - `datetime` → Date or date range (`YYYY-MM-DD` or `YYYY-MM-DD/YYYY-MM-DD`)  
+  - `limit` → Maximum number of results  
+
+**Response Example:**
+  
+```json
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "edagro_cropmask_france_2023",
+      "collection": "edagro-analytics-crops-layer",
+      "bbox": [2.0, 43.0, 3.0, 44.0],
+      "properties": {
+        "datetime": "2023-07-01T00:00:00Z",
+        "crop_type": "maize",
+        "confidence": 0.92
+      },
+      "assets": {
+        "mask": {
+          "href": "https://api.earthdaily.com/assets/edagro-analytics-crops-layer/edagro_cropmask_france_2023.tif",
+          "type": "image/tiff",
+          "title": "Crop Mask for Maize - France, 2023"
+        }
+      }
+    }
+  ]
+}
+```
+
+## 💼 Downloading a crop mask
+
+1. Perform a search on the `edagro-analytics-crops-layer` collection.  
+2. From the response, identify the `assets` section.  
+3. Use the `href` URL to download the file.  
+
+- **Request:**  
+  A standard `GET` request to the `href` URL, with your access token if required.  
+
+- **Response:**  
+  A binary GeoTIFF file that can be opened in GIS software or processed with remote sensing libraries.  
+
+## 🛠 Error handling
+
+| Status Code | Meaning                            |
+|-------------|------------------------------------|
+| `401`       | Unauthorized – check your token    |
+| `403`       | Forbidden – insufficient access    |
+| `404`       | Collection or item not found       |
+| `429`       | Too many requests – rate limited   |
+| `500`       | Internal server error              |
+
+## ⚙️ Best practices
+
+- Apply **filters** (`bbox`, `datetime`) to reduce query size.  
+- Cache authentication tokens until expiry.  
+- Request access to `edagro-analytics-crops-layer` to access any dataset.
+
+---
+
+## Field boundaries
+URL: https://docs.earthdaily.com/agro/digital_ag/Field_boundaries/
+Keywords: field boundaries, crop identification, crop rotation, automated field borders, USA, Brazil, France
+
+## 📚 Establish boundaries and crop history for your fields
+
+We make it easy for you to onboard your operation by creating Grower, Farm, and Field entities using multiple means – automated field creation, using a field boundary selection layer (in some regions), or uploading your existing field boundaries into our tools. Then, we start the computation of analytics immediately.
+
+You can update your farm and field entities anytime! With different cropping cycles, land sales and rent, or changes to your farm operation, we have made it quick and easy to make updates and continue the insights for each crop and every season.
+
+Learn more about **Automated Field Boundaries** [here](https://docs.earthdaily.com/agro/library/Automatic_Field_Borders/).
+
+## 🌾 Crop identification & rotation intelligence
+
+To help quickly understand a farm's context, the Digital Ag Solution can automatically retrieve crop rotation history using our Crop Identification layers. During the active growing season, it can also confirm the planted crop, providing clarity on current cropping patterns and supporting a clearer understanding of territory-wide dynamics.
+
+### Crop identification availability
+
+Crop Identification is currently available in the following countries:
+
+- **USA**: Corn, Soybean, Wheat, Cotton
+- **Brazil**: Soybean, Corn (first and second seasons), Sugarcane, Cotton, Wheat, and Rice
+- **France**: Winter wheat, Barley, Oil Seed Rape, Corn, Sunflower, and Sugarbeet
+- **Germany**: Winter wheat, Barley, Oil Seed Rape, Corn, and Sugarbeet
+
+More details are available [here](https://docs.earthdaily.com/agro/cropid/crop_identification_OverviewPage_v11092025/).
+
+Additional countries and crops could be supported upon request or as part of our product roadmap.
+
+---
+
+## Field maps and time series
+URL: https://docs.earthdaily.com/agro/digital_ag/Field_level_ts_map_weather/
+Keywords: NDVI, LAI, EVI, time series, vegetation indices, Sentinel-2, MODIS, weather indicators
+
+## 🧭 Visualize your field from every angle
+
+Monitoring crop vigor and diagnosing stress early is essential for preventing yield losses. The Digital Ag solution provides a complete suite of vegetation indices and biophysical variables designed to surface issues quickly and clearly:
+
+- Track canopy development with indices such as **NDVI**, **EVI**, and **GNDVI**, or go deeper with biophysical variables such as **LAI** and **Biomass**, which serve as strong proxies for yield potential and overall crop productivity.
+- Adjust nitrogen nutrition with indices like **S2REP** or **NDRE**, which are linked to chlorophyll content and act as reliable indicators of nitrogen uptake.
+- Detect water stress with **NDMI**, helping you identify moisture limitations.
+- Evaluate light-use efficiency and canopy function with **FAPAR** and **FCover**, which provide deeper insight into crop photosynthetic activity and the fraction of ground effectively covered by vegetation.
+
+## 📖 Time series captures your field’s track record
+
+Stay ahead of crop development and yield risks with continuous, season-long visibility into field performance. The Digital Ag Solution provides one of the industry’s most comprehensive temporal datasets—helping you understand not only what is happening today, but how each field has evolved over time.
+
+With our **medium-resolution imagery time series**—built on *Sentinel-2*, *Landsat 8/9*, and premium tasked imagery—you get a clear, consistent view of crop development from **2019 onward**. Advanced denoising and smoothing techniques remove atmospheric and sensor noise, revealing the true biological signal of the crop.
+
+For deeper historical patterns and long-term benchmarking, tap into our **low-resolution imagery time series**, powered by denoised and smoothed **MODIS** data dating back to **2003**. The planned integration of **Sentinel-3** will ensure monitoring continuity while maintaining full cross-calibration with MODIS.
+
+Together, these datasets allow you to analyze multi-season patterns, detect shifts in vigor across years, and uncover insights that support more informed management strategies.
+
+## 🗺️ Maps to analyze field variability
+
+The Digital Ag solution provides **Vegetation Field-level Maps** to help you understand in-field variability with clarity and precision. These maps reveal spatial differences in vigor, nutrition, moisture, and canopy structure across every field—enabling you to pinpoint hotspots, identify within-field zones, and target interventions where they will have the greatest impact.
+
+Add even more context with **integrated soil maps** (including *SSURGO-based layers* for the U.S.) and detailed **elevation and slope models**, giving you a full understanding of terrain, risks, and management opportunities across every acre.
+
+Identify emerging issues at a glance with our **HotSpot Processor**, highlighting areas that are changing and may require immediate attention—ensuring you never miss a developing problem and can act quickly.
+
+To keep your workflow seamless, save your go-to layers with **Favorite Maps**—complete with your preferred parameters—so you can pull up the right view in seconds.
+
+## 📊 Weather indicators to understand climatic conditions
+
+The Digital Ag solution provides access to weather indicators—**daily and cumulative precipitation**, **temperature**, **GDD**, and more—to understand growth patterns and see how your conditions compare to previous years.
+
+As a result, you get a clear, reliable picture of crop vigor across space and time—capturing how fields respond to weather events and seasonal conditions. Imagery time series and weather data form the foundational inputs for many agronomic and AI modeling approaches, providing both the long-term context and short-term precision needed to anticipate issues.
+
+---
+
+## Index
+URL: https://docs.earthdaily.com/agro/production-intelligence/
+Keywords: Production Intelligence, crop production forecast, yield forecast, planted area, crop supply monitoring, commodity trading, grain origination, regional monitoring
+
+## 📈 Production Intelligence
+
+***What is planted and what will come out?***
+
+Production Intelligence answers one question for everyone who buys, prices or takes delivery of the crop: how much crop will there be, and when? It gives independent area, yield and production estimates at three scales. A trading desk looks at a country it will never visit, an origination team at the draw area it competes for, and a plant manager at the acres already under contract. The same estimation engine serves all three.
+
+## 🎯 The problem it solves
+
+Positions, sourcing plans, origination targets and capacity investments are committed before the crop is known. Official statistics arrive weeks or months after that commitment window, are revised during the season, and in some producing regions are unreliable. Production Intelligence tracks area and crop condition from satellite data through the season. Much of the value lies in the gap between an independent estimate and the official number, and in how early that gap shows.
+
+## 🗝️ How customers use it through the season
+
+| When | What you are doing |
+|------|--------------------|
+| Before the season | Setting sourcing plans and budgets across origins |
+| Planting and early season | Tracking planted area against the official statistic |
+| In season | Narrowing from country to catchment; setting origination targets and basis |
+| Before harvest | Turning the estimate into a volume forecast for contracted acres |
+
+## 👥 Who it's for
+
+- **Research, analyst and quantitative teams** at commodity trading firms
+- **Sourcing and market intelligence teams** at global processors and refiners
+- **Ingredient sourcing and category procurement teams** at branded food and ingredient manufacturers
+- **Origination, merchandising and collection-network teams** at grain cooperatives and elevators
+- **Merchandisers and origination leads** at independent grain merchandisers
+- **Plant procurement and operations teams** at maltsters, millers and first-stage processors
+
+## 📦 What's included
+
+-   :material-monitor-dashboard:{ .lg .middle } __Web app and API__
+
+    ---
+
+    Monitor crops of interest anywhere in the world and build your own yield forecasts and production alerts.
+
+    [:octicons-arrow-right-24: Web app and API](../commodities_intelligence/delivery_method_web.md)
+
+-   :material-video-outline:{ .lg .middle } __Videos and reports__
+
+    ---
+
+    Weekly analyst videos and reports on global crop production and the vegetation and weather behind it.
+
+    [:octicons-arrow-right-24: Videos and reports](../commodities_intelligence/delivery_method_reports_videos.md)
+
+-   :material-sprout:{ .lg .middle } __Yield__
+
+    ---
+
+    How EarthDaily builds yield estimates from vegetation, weather and historical analogs.
+
+    [:octicons-arrow-right-24: Yield](../commodities_intelligence/yield.md)
+
+-   :material-database-search:{ .lg .middle } __Regional monitoring data catalog__
+
+    ---
+
+    Weather models, vegetation indices and crop layers available for regional monitoring.
+
+    [:octicons-arrow-right-24: Data catalog](../commodities_intelligence/regional_monitoring_data_catalogue.md)
+
+-   :material-scale-balance:{ .lg .middle } __Field and territory benchmark__
+
+    ---
+
+    Compare field productivity year over year and against the surrounding region.
+
+    [:octicons-arrow-right-24: Benchmark](../digital_ag/Field_benchmark.md)
+
+-   :material-trophy-outline:{ .lg .middle } __Case studies__
+
+    ---
+
+    Seasons where satellite monitoring flagged production problems before the market adjusted.
+
+    [:octicons-arrow-right-24: Case studies](../commodities_intelligence/case_studies.md)
+
+## 🛠️ Analytics in this product
+
+| Layer | Analytic |
+|-------|----------|
+| Regional estimation | [Regional Monitoring](../library/Regional_Monitoring.md) |
+| Crop identification and area | [Crop id API](../library/FieldLevel_CropMask_API_v11092025.md) · [Planted area](../library/Planted_Area.md) |
+| In-season signal | [Change Index](../library/Change_Index.md) · [In-season monitoring](../library/inseason_monitoring.md) · [Historical Potential Score](../library/Historical_Potential_Score.md) · [In-season Potential Score](../library/In-season_Potential_Score.md) |
+| Harvest | [Harvest detection](../library/Harvest_Detection.md) |
+| Foundational | [Automated field borders](../library/Automatic_Field_Borders.md) · [Weather](../library/Weather.md) |
+
+All analytics are listed in the [API Reference](../library/Api_reference.md). In the US, estimates can also draw on the [Cropland Data Layer](../../data/collections/cropland-data-layer.md).
+
+## 🗺️ Coverage
+
+Regional estimation is global. Field-level work, such as catchment and contracted-acre forecasts, depends on crop identification and field borders, which are available in a limited set of countries; see [crop identification](../cropid/index.md) for the current list.
+
+## 📥 Delivery
+
+Production Intelligence is delivered through a web app and APIs, often with EarthDaily crop analysts alongside: weekly videos, reports and one-to-one calls.
+
+---
+
+## Webapp & API
+URL: https://docs.earthdaily.com/agro/commodities_intelligence/delivery_method_web/
+Keywords: Geosys web application, crop monitoring, yield forecast, API, vegetation monitoring
+
+## 🌍 Geosys web application
+
+Access key EarthDaily Data in a simple user interface to quickly and efficiently monitor your crop of interest in any part of the world and create your own yield forecasts and production alerts.
+ 
+### Case 1 - 2025 US corn
+High corn crop vigor in Nebraska during the 2025 season
+
+### Case 2 - 2024 Brazil soy
+Strong dryness in the first half of the cycle strongly impacted the soybean yield potential in Mato Grosso
+
+### Case 3 - 2024 Russia wheat
+Strong late cold snap in May 2024 strongly impacted crop vigor and yield potential
+
+### Case 4 - 2016 France wheat
+Exceptionally rainy and fresh end of season led to too wet and not enough sunny conditions, disturbing blooming and then strongly decreasing the yield potential
+
+## 🧭 API
+
+Ingest data from the EarthDaily platform directly to your platform to feed your yield forecast models or user interface.
+
+For a full list of data available via the API please visit this [link](../library/Regional_Monitoring.md)
+
+---
+
+## Videos & Reports
+URL: https://docs.earthdaily.com/agro/commodities_intelligence/delivery_method_reports_videos/
+Keywords: crop reports, webinar, yield forecast, global production, corn, soybeans, wheat
+
+## Webinar and video series
+
+### Weekly video series
+
+Join our Crop Analyst for Weekly Video Series where EarthDaily will review Global Crop Production estimates and the Vegetation and Weather data which are driving these estimates.
+
+**Reasons to watch our videos:**
+
+* **Insights** - Gain valuable insights into crop conditions.
+* **Ahead of the market** - Stay ahead of the market with information at the beginning of the week which can confirm or challenge the market noise.
+* **Production figures** - Estimated production of the main grains in the world's main producers.
+
+**Weekly Videos available include:**
+
+* **Global Crop Production Highlights**
+
+  * Weekly updates on key production areas where conditions are most different when compared to previous seasons.
+  * Watch this video to stay aware of major stories of the growing season.
+* **Global Crop Specific Videos** for Corn, Soybeans, Wheat, Rapeseed/Canola, Barley, and Sunflower
+
+  * Weekly updates on all the production areas of the target crop with the latest estimated production numbers.
+  * Highlights when our forecasts or conditions have changed recently or we differ from USDA
+
+Please check our Weekly Corn Video
+
+Please check our Weekly Wheat Video
+
+## Weekly global reports
+
+### All crops global report
+
+Our Weekly Global Report is a massive report which showcases all you would want to know about the production conditions of Corn, Soybeans, Wheat, Rapeseed/Canola, and Barley in the top 10 growing regions of the world. (USA, Canada, Brazil, Argentina, Australia, Europe, Russia, Ukraine, India, and China)
+
+The Global Report includes Forecasted Yield and Production values as well as the current vegetation, weather, and production maps and charts which are driving Forecasted Yields.
+
+[Download an example of our Weekly Global Report](../../assets/agro/commodities-intelligence/global-report-eng.pdf)
+
+### Crop specific reports
+
+Crop specific reports focus on a single target crop and all production areas.
+
+These reports include Forecasted Yield and Production values as well as the current vegetation, weather, and production maps and charts which are driving Forecasted Yields.
+
+[Download an example of our Weekly Wheat Report](../../assets/agro/commodities\_intelligence/Wheat Weekly.pdf)
+
+## World in 10
+
+10 images tell the answer to 10 key questions about production all around the world.
+
+This report provides a quick glance at current production conditions, highlighting areas of interest which could be driving the changes in the supply market next week.
+
+[View an example of our World in 10 Report](https://sway.cloud.microsoft/dRzqvOjcSno2YDcL?ref=Link)
+
+## One on one crop analyst calls
+
+Talk directly with one of our Crop Analysts about how EarthDaily data is illustrating potential yield concerns.
+
+Bring your own questions about specific areas of interest or allow our Crop Analysts to take you on a virtual crop tour of regions of interest to our business.
+
+---
+
+## Yield
+URL: https://docs.earthdaily.com/agro/commodities_intelligence/yield/
+Keywords: yield elaboration, yield forecast methodology, vegetation monitoring, weather monitoring, historical analog, production estimation
+
+## 🌾 Yield elaboration method
+
+EarthDaily's Yield Elaboration Method starts with answering these key questions and quandaries:
+
+- Where to look?
+
+- When to look?
+
+- Vegetation and Weather Monitoring
+
+- Historical Analog Detection
+
+- Historical Dataset Comparisons
+
+---
+
+## Regional Monitoring Data Catalog
+URL: https://docs.earthdaily.com/agro/commodities_intelligence/regional_monitoring_data_catalogue/
+Keywords: regional monitoring, weather data, ECMWF, ERA-5, GFS, forecast models, data catalog, EarthDaily Agro
+
+# Geosys regional monitoring data catalog
+
+## ⛅ Regional monitoring weather
+
+**FORECAST WEATHER MODELS**
+
+- ENS model (ECMWF\*, probabilistic, 20km resolution, forecast D+14)
+- GFS model (NOAA-NCEP\*\*, determinist, 25km resolution, forecast D+14)
+
+**HISTORICAL DATA**
+
+- Historical data depth from 1990 to 2019 (today less 15 days)
+
+**SLIDING REPROCESSING D - 3 MONTHS, THEN D - 15 DAYS**
+
+- ERA-5\*\*\* (ECMWF) historical data integrated every beginning of the month with Current Month minus 3 months data (on the 31st of July, the 30th of April data is the last available data = 3 months)
+- ERA-5T\*\*\* (ECMWF) historical data integrated day by day at D-15 days.
+- ENS (ECMWF) D0 values (pseudo-analysis) stored from D0 to last ERA-5T historical available data ( D-15 days )
+
+    - \*European Center for Weather Forecasts (ECMWF), based in Reading, UK.
+    - \*\*National Oceanic and Atmospheric Administration - National Center for Environmental Prediction (USA).
+    - \*\*\*The data assimilation system
+
+*Figure 1 - Link between providers, time of delivery and reprocessing of the data*
+
+## 📚 Parameters, related maps and graphs
+
+*Figure 2 - Different data parameters and corresponding maps and curves*
+
+## 🔧 Data technical description
+
+*Figure 3 - List of data types and their units (1)*
+
+*Figure 4 - List of data types and their units (2)*
+
+## 📊 Available levels of aggregation
+
+*Figure 5 - Available regions and level of aggregation*
+
+---
+
+## Field and territory benchmark
+URL: https://docs.earthdaily.com/agro/digital_ag/Field_benchmark/
+Keywords: potential score, risk score, field benchmarking, field ranking, yield variability, historical performance
+
+## 🎯 Analyzing field productivity (year-over-year trends)
+
+**See the big picture. Spot long-term shifts. Protect future yield.**
+ 
+Every season tells a story—yet without a consistent historical record, it is difficult to know whether a field is improving, declining, or deviating from its normal trajectory.
+
+The Digital Ag solution enables you to track field performance against its own historical patterns using two key analytics: **Potential Score** and **Risk Score**.
+
+### Potential score (historical & in-season)
+
+This analytic evaluates how a field performs during the growing season compared to its historical performance for the same crop. Using satellite imagery time series, it provides a simple, scalable indicator leveraging vegetation development as a proxy for yield potential. With minimal inputs required, the Potential Score offers a consistent, repeatable way to benchmark field productivity across large portfolios.
+
+Learn more about **Historical Potential Score** [here](https://docs.earthdaily.com/agro/library/Historical_Potential_Score/).
+
+Learn more about **In-Season Potential Score** [here](https://docs.earthdaily.com/agro/library/In-season_Potential_Score/).
+
+### Risk score
+
+The Risk Score measures how stable or variable a field’s performance has been over time by analyzing fluctuations in its historical Potential Scores. It highlights underlying production risks that may not be visible in a single season.
+
+- **Score of 20** → reflects stable, consistent yields  
+- **Score of 65** → indicates significant variability and higher production risk  
+
+These temporal benchmarks reveal anomalies, surface risks, and help identify management opportunities during the growing season.
+
+## 📈 Field benchmarking makes comparison easy
+
+The Digital Ag Solution helps you understand whether a field is behaving as expected by benchmarking it against neighboring fields under similar growing conditions. By comparing vegetation development across nearby fields, you can quickly identify growth anomalies, distinguish field-specific issues from regional trends, and prioritize where deeper investigation or intervention is needed.
+
+## 📋 Field ranking
+
+The Field Ranking analytic compares the growth development of a defined set of fields, making it easy to identify top-performing fields and highlight those falling behind. By ordering fields based on their vegetation vigor, advisors can quickly see which fields require immediate attention and which are tracking as expected.
+
+A complete, season-long intelligence layer that transforms how you monitor crop growth, compare field performance, and detect agronomic change. You will manage fields with more confidence than ever before.
+
+---
+
+## Case studies
+URL: https://docs.earthdaily.com/agro/commodities_intelligence/case_studies/
+Keywords: case study, Brazil soybeans, Canadian durum wheat, Russian winter wheat, yield forecast, USDA, crop failure
+
+## 🎯 Success cases
+
+Below are a few recent examples where EarthDaily data and analysis have led to a much earlier understanding of production concerns and adjustments in forecasted yields by market drivers.
+
+### 2022 Brazil soybeans case study
+
+**Drought in Center-South and Average Yields in Center-North Lead to Lower Production**
+
+2022 saw varied results in Brazilian Soybeans depending on where you looked.  The Center-North of the country, where the bulk of the crop is grown, received satisfactory precipitation and produced an average crop as shown in our vegetation chart
+
+The Center-South unfortunately experienced the lowest precipitation levels in years starting at the begining of the growing cycle.  This lack of rainfall clearly limited the vegetation development to a level below the previously lowest producing year of 2012.
+
+EarthDaily decreased Yield Forecasts in December well before CONAB and USDA reached the same levels near the end of the season.  Our clear view of this crop failure in the Center-South allowed our customers to anticipate these eventual drops in production by the USDA and CONAB.
+
+### 2023 Canadian durum wheat case study
+
+**Early Season Heat and Dryness Shortens the Growing Season**
+
+The start of the 2023 Canadian Wheat season started out very similar to the 2021 season.  2021 was a poor year for Canada and this made us adopt a pessimistic position from the beginning. Staring in July, the high temperature and low moisture began to effect NDVI, much like 2021. 
+
+**Forecasted Yield Starts to Drop Two Months Earlier Than STATCAN**
+
+Seeing these trends early allowed us to point out a crop failure well in advance compared to USDA and STATCAN.
+
+### 2024 Russian winter wheat case study
+
+**Extremely wet start of the cycle**
+
+**Record dry conditions in the following months**
+
+**Strong late cold snap in May**
+
+**Warm waves at the end of the cycle negatively rushing the grain maturation**
+
+Weather insights and some analogies with the very poor 2012 crop vigor allowed us to forecast very disappointing winter wheat yields 11 weeks before USDA did!
+
+---
+
+## Index
+URL: https://docs.earthdaily.com/agro/event-loss-intelligence/
+Keywords: Event & Loss Intelligence, crop insurance, claims, portfolio monitoring, parametric insurance, agricultural lending, environmental compliance, EUDR
+
+## ⛈️ Event & Loss Intelligence
+
+***Did something happen, how bad, and where?***
+
+Event & Loss Intelligence is for institutions that carry financial exposure on someone else's crop: insurers, reinsurers, agricultural lenders and fintechs, certification bodies, and the sustainability teams of food and energy companies. They never farm the crop, but they lose money when it fails. Event & Loss Intelligence gives them an independent, satellite-based number they can defend to a policyholder, a regulator, an auditor or a court.
+
+## 🎯 The problem it solves
+
+Today the number attached to a policy, a loan or a compliance attestation usually comes from a field visit or from someone's declaration. Field visits are slow and costly at portfolio scale, especially in the weeks when every policyholder in a region is claiming at once, and slow settlement costs renewals. Event & Loss Intelligence monitors the whole book from orbit, detects and quantifies events field by field, and produces evidence that holds up to challenge.
+
+## 🗝️ How customers use it
+
+Event & Loss Intelligence follows the contract cycle and the events that hit it rather than the crop calendar.
+
+| When | What you are doing |
+|------|--------------------|
+| On event | Detecting an event and quantifying the loss per policy or per loan |
+| In season | Sizing exposure across the portfolio and running published triggers |
+| Index design | Designing and backtesting a parametric index before the season |
+| Before binding | Assessing risk at portfolio or cedant level |
+| Reporting cycle | Filing compliance evidence and verifying land use and farming practice |
+
+## 👥 Who it's for
+
+- **Claims, underwriting and actuarial teams** at primary crop insurers
+- **Treaty and catastrophe underwriters** at reinsurers
+- **Pricing actuaries and parametric operations teams** at parametric insurers and managing general agents
+- **Programme directors and research teams** at public-sector and programme insurers
+- **Credit risk teams** at agricultural lenders, banks and ag fintechs
+- **Compliance and operations teams** at certification and inspection bodies
+- **Supply-chain sustainability and compliance teams** at food and energy companies
+
+## 📦 What's included
+
+-   :material-radar:{ .lg .middle } __In-season risk monitoring__
+
+    ---
+
+    Track crop stress, delayed sowing and weather events across the book throughout the season.
+
+    [:octicons-arrow-right-24: In-season risk monitoring](../portfolio/In-Season%20Monitoring.md)
+
+-   :material-file-document-check-outline:{ .lg .middle } __Environmental compliance__
+
+    ---
+
+    Check whether a field, farm or policy complies with environmental and national regulations.
+
+    [:octicons-arrow-right-24: Environmental compliance](../portfolio/Compliance%20Check.md)
+
+-   :material-history:{ .lg .middle } __Historical assessment__
+
+    ---
+
+    Historical performance analytics for each grower, for objective risk evaluation.
+
+    [:octicons-arrow-right-24: Historical assessment](../portfolio/Historical_Assessment_API.md)
+
+-   :material-clipboard-check-outline:{ .lg .middle } __Smart underwriting__
+
+    ---
+
+    Verify declared crops, areas and history before a policy is written.
+
+    [:octicons-arrow-right-24: Smart underwriting](../portfolio/Smart%20underwriting.md)
+
+-   :material-weather-pouring:{ .lg .middle } __Parametric insurance API__
+
+    ---
+
+    Imagery and weather indexes for designing, backtesting and running parametric triggers, with an interactive API reference.
+
+    [:octicons-arrow-right-24: Parametric insurance API](../parametric/Swagger.md)
+
+## 🛠️ Analytics in this product
+
+| Layer | Analytic |
+|-------|----------|
+| Loss and exposure | [In-season monitoring](../library/inseason_monitoring.md) |
+| Risk scoring | [Historical Potential Score](../library/Historical_Potential_Score.md) · [In-season Potential Score](../library/In-season_Potential_Score.md) |
+| Field attribution | [Automated field borders](../library/Automatic_Field_Borders.md) |
+| Planting and pre-bind checks | [Planting validation (ZARC)](../library/ZARC.md) · [Emergence](../library/Emergence.md) · [Emergence delay](../library/Emergence_Delay.md) · [Planted area](../library/Planted_Area.md) |
+| Compliance | [Compliance report](../library/CRA.md) · [Environmental layers](../library/CRA_Layers.md) · [Baresoil](../library/baresoil.md) |
+
+All analytics are listed in the [API Reference](../library/Api_reference.md). Compliance work can also use the [biomass, tree height and cover](../../data/collections/biomass.md) collection.
+
+## 🗺️ Coverage
+
+Parametric index layers are global. Loss, exposure and risk scoring work across multiple regions. Planting validation (ZARC) and the environmental compliance report cover Brazil. Per-policy attribution relies on automated field borders, available in the US, Brazil and France.
+
+## 📥 Delivery
+
+Event & Loss Intelligence is delivered through APIs and the [EarthDaily App](../app/en-us/06.%20Compliance%20Analysis.md). For EarthDaily's wider insurance offer, see [Insurance](../../insurance/index.md).
+
+---
+
+## Index
+URL: https://docs.earthdaily.com/agro/agronomy-intelligence/
+Keywords: Agronomy Intelligence, field monitoring, in-season triage, management zones, grower targeting, crop phenology, disease risk, ag retail
+
+## 🌱 Agronomy Intelligence
+
+***What does the crop need and where should we act?***
+
+Agronomy Intelligence serves the businesses that serve growers: ag retailers, agronomy advisors, input manufacturers, and seed and genetics companies. Each of them has something scarce to place, whether an agronomist's day, a truckload of product, a marketing campaign, a hybrid or an application crew. Agronomy Intelligence shows which acres need it, and when, across more ground than any team can scout.
+
+## 🎯 The problem it solves
+
+A drive-round survey works until you try to cover twice the ground. Agronomy teams are judged on acres served per person, and promotion that reaches the wrong growers costs more than it earns. Agronomy Intelligence monitors every field and every territory you care about through the season, so people and product go where the crop signals a need.
+
+## 🗝️ How customers use it through the season
+
+| When | What you are doing |
+|------|--------------------|
+| Before the season | Sizing accounts and placing genetics field by field |
+| Planting | Monitoring seed-multiplication plots and tracking emergence |
+| In season | Deciding which fields need a visit, zoning fields for variable-rate prescriptions, finding growers with an unmet need and timing campaigns to territory-level triggers |
+| After harvest | Measuring treated against untreated fields to turn trial results into sales evidence |
+
+## 👥 Who it's for
+
+- **Agronomy and digital teams** at ag retail and farm supply businesses, including cooperative retail arms and custom application
+- **Agronomists and precision-ag leads** at agronomy advisory and service companies
+- **Digital farming, agronomic development and product efficacy teams** at input manufacturers in crop protection, nutrition and fertilizers, and biostimulants and biologicals
+- **Seed placement, seed production and product development teams** at seed and genetics companies
+
+## 📦 What's included
+
+-   :material-target-variant:{ .lg .middle } __Territory insights__
+
+    ---
+
+    Phenology, tasseling and planting-date prediction, and grower targeting across a sales territory.
+
+    [:octicons-arrow-right-24: Territory insights](../territory_insights/index.md)
+
+-   :material-sprout-outline:{ .lg .middle } __Crop events__
+
+    ---
+
+    Detection of key phenological stages for each field, compared with its own history.
+
+    [:octicons-arrow-right-24: Crop events](../digital_ag/Crop_events_CD.md)
+
+-   :material-tractor-variant:{ .lg .middle } __Decision support workflows__
+
+    ---
+
+    Satellite-derived management zones and prescriptions that turn field variability into targeted operations.
+
+    [:octicons-arrow-right-24: Decision support workflows](../digital_ag/DS_workflow_tools.md)
+
+-   :material-account-group:{ .lg .middle } __Customer stories__
+
+    ---
+
+    How agronomy service companies use EarthDaily monitoring in their own offers.
+
+    [:octicons-arrow-right-24: Testimonials](../digital_ag/Testimonials.md)
+
+## 🛠️ Analytics in this product
+
+| Layer | Analytic |
+|-------|----------|
+| Monitoring and triage | [Vegetation Time Series](../library/Vegetation_time_series.md) · [Field maps: map types](../library/Map-types.md) · [Change Index](../library/Change_Index.md) · [Greenness](../library/greenness.md) · [Historical Potential Score](../library/Historical_Potential_Score.md) · [In-season Potential Score](../library/In-season_Potential_Score.md) |
+| Crop development | [Emergence](../library/Emergence.md) · [Emergence delay](../library/Emergence_Delay.md) · [Harvest detection](../library/Harvest_Detection.md) |
+| Risk signals | [Disease risk](../library/disease_risk.md) |
+| Territory | [Crop id API](../library/FieldLevel_CropMask_API_v11092025.md) · [Regional Monitoring](../library/Regional_Monitoring.md) · [Automated field borders](../library/Automatic_Field_Borders.md) |
+| Weather | [Weather](../library/Weather.md) |
+
+All analytics are listed in the [API Reference](../library/Api_reference.md).
+
+## 🗺️ Coverage
+
+Field monitoring and triage analytics are global wherever imagery exists. Disease risk covers the US and Brazil. Crop identification and automated field borders are available in a limited set of countries; see [crop identification](../cropid/index.md) for the current list.
+
+## 📥 Delivery
+
+Agronomy Intelligence is available in the [EarthDaily App](../app/en-us/00.%20Geosys%20App%20User%20Guide.md) and through APIs, so it can sit in front of your agronomists or inside your own grower-facing tools.
+
+---
+
+## Crop events
+URL: https://docs.earthdaily.com/agro/digital_ag/Crop_events_CD/
+Keywords: phenology, emergence detection, harvest detection, change detection, crop events, greenness readiness
+
+## 🌱 Detection of key phenological stages
+
+Our phenology processors reliably detect key crop events, giving you a clear picture of each field’s progression through the season and how it compares to historical patterns:
+
+- **Emergence detection** (historical, in-season, delay)
+- **Greenness readiness** for peak-season assessments
+- **Corn silking date** (calibrated for Europe)
+- **Harvest readiness**
+- **Harvest detection** (historical & in-season)
+
+These insights eliminate guesswork, optimize scouting, and enable better planning across your entire portfolio.
+
+## 🔍 Spatial change detection
+
+Your fields are constantly changing across the growing season, and some shifts can be easy to miss. The Digital Ag Solution enables you to monitor these dynamics in near real time, helping you quickly identify fields with significant changes and prioritize where to visit first.
+
+The **Change Detection** analytic highlights where conditions within a field are shifting—revealing early weak zones, emerging stress, and how in-field variability develops over time. This spatial insight allows you to detect issues sooner, understand their progression, and target interventions with greater precision.
+
+Learn more about **Change Detection** [here](https://docs.earthdaily.com/agro/library/Change_Index/).
+
+---
+
+## Decision support workflows
+URL: https://docs.earthdaily.com/agro/digital_ag/DS_workflow_tools/
+Keywords: SAMZ, management zones, Rx maps, variable rate application, prescription maps, harvest date prediction
+
+## 🚜 Turning insights into action
+
+Turn insights into action with **Satellite-Derived Management Zones (SAMZ)** that help you understand field variability over time and under different weather conditions, guiding targeted operations. When it is time to execute, generate **Rx Maps** that support precise input application, optimizing both cost and performance. Whether you’re planting, fertilizing, or applying any number of products, we support your applications with zoning precision and the ability to choose product quantities based on composition and unit selection.
+
+Identify emerging issues at a glance with our **HotSpot Processor**, which highlights areas that are changing and may require immediate attention—ensuring you never miss a developing problem and can act fast.
+
+## 📌 Custom insights for your precise need
+
+With 35 years of experience, we’ve learned a great deal from our customers. Through that learning, we’ve developed specific analytics, reports, and exports tailored to their business needs—adding value for their operations and their customers alike. Some of these include:
+
+- **Harvest Date Prediction** processor, facilitating the timing of your harvest operations  
+- **PDF Reports** with your logos and branding, telling a clear story you can easily distribute  
+- **Exports** in Shapefiles or CSVs of your requested datasets  
+- **John Deere DataSync** — seamlessly send maps to the John Deere Information System  
+- **Notifications** configured to your preferences, adjustable anytime  
+- **Email campaigns** with vital, up-to-date information and insights
+
+---
+
+## Testimonials
+URL: https://docs.earthdaily.com/agro/digital_ag/Testimonials/
+Keywords: SOYL, precision agriculture, NDVI, CVI, LAI, variable-rate maps
+
+## 👥 Let our customers speak for themselves
+
+### SOYL
+
+> “The technology enhances our existing biomass imagery model so that growers using the service can receive regular, high-quality, cloud-free images throughout the key winter cereal nitrogen application window.”
+
+SOYL is a leading precision crop production service provider. Based in the U.K., SOYL’s software technology is in use in more than 15 countries worldwide.
+
+Poor weather can be a major challenge for satellite monitoring of crop growth. Cloud cover can obscure imagery, limiting growers’ access to essential information about crop development and performance.
+
+The radar imagery designed by EarthDaily Analytics improved monitoring of SOYL's fields during periods of poor visibility. The radar model successfully passed a three-season test period with the company’s quality approval before full implementation.
+
+To build on this success, SOYL also began utilizing **NDVI**, **CVI**, and automated **LAI** analytics from EarthDaily Agro to produce variable-rate maps based on scientifically adjusted models. To ensure quality, SOYL provides ground truth measurements each year to calibrate their model and adapt it to each season.
+
+---
