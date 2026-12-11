@@ -5,9 +5,10 @@ keywords:
   - EarthDaily
   - EDC
   - AiRD
+  - Primary
+  - Rapid
   - Cloud-Optimized GeoTIFF
-  - COG
-  - Analysis Ready Cloud Optimized
+  - Maritime
   - satellite imagery
   - analysis-ready data
   - AI-ready data
@@ -44,9 +45,9 @@ EDC is built around four principles that distinguish it from traditional commerc
 | Satellites | 9 (+ 1 in-orbit spare) — 10 total |
 | Orbit | Sun-synchronous, 608 km altitude |
 | Local equatorial crossing time | ~10:30 a.m. |
-| Coverage & revisit | ~92% of Earth's landmass daily (excluding Antarctica), plus coastal regions up to 100 km offshore |
+| Coverage & revisit | ~92% of Earth's landmass daily (excluding Antarctica) |
 | Swath width | 240 km (VNIR, SWIR, TIR) |
-| Native resolution | 5 m (VNIR) · 95 m (SWIR) · 120 m (TIR) |
+| Native Pixel Sampling | 5 m (VNIR) · 95 m (SWIR) · 120 m (TIR) |
 | Spectral bands | 22 (11 VNIR · 6 SWIR · 5 TIR) |
 | Viewing angle | < 12° across track |
 | Latency | Hours from acquisition to delivery |
@@ -70,7 +71,7 @@ Several products will be produced using EDC, all tailored for user needs.
 
 ### AiRD Imagery — AI-Ready Data (Level 2A)
 
-Processed, corrected, and standardized **Bottom-of-Atmosphere (BOA) surface reflectance** imagery with harmonized radiometry, consistent acquisition geometry, and embedded quality masks. Nine bands at 5 m / 10 m pixel sampling, delivered as 16-bit cloud-optimized GeoTIFFs. This data is **precision corrected** using ground control points, a digital elevation model, and rigorous physics-backed modelling.
+Processed, corrected, and standardized **Bottom-of-Atmosphere (BOA) surface reflectance** imagery with harmonized radiometry, consistent acquisition geometry, and embedded quality masks. Nine bands at 5 m / 10 m product pixel sampling, delivered as 16-bit cloud-optimized GeoTIFFs. This data is **precision corrected** using ground control points, a digital elevation model, and rigorous physics-backed modelling.
 
 **Best for:** AI/ML pipelines, operational monitoring, and time-series analytics across agriculture, energy, insurance, climate risk, and other industries. AiRD removes the typical preprocessing burden so teams can move directly to modeling and decision-making.
 
@@ -133,10 +134,3 @@ EDC is compatible with **Sentinel-2** and **Landsat** datasets, extending your h
 ## Where to Go Next
 
 The [EDC Product Specification](edc-product-specification.md) provides mission characteristics, product levels, data formats, and processing details for EarthDaily Constellation Generation 1 products.
-
-More documentation is on the way. Detailed pages covering **data formats**, **processing**, and a **quickstart guide** will be released soon:
-
-- **Data Formats** *(coming soon)* — file naming, masks, angles, metadata, and STAC schema.
-- **Processing Overview** *(coming soon)* — auxiliary data, geometric refinement, orthorectification, and atmospheric correction.
-- **Quickstart Guide** *(coming soon)* — open your first scene in minutes.
-

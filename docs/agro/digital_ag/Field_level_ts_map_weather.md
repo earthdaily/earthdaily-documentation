@@ -13,7 +13,7 @@ keywords:
 #status: new
 ---
 
-## 🧭 Visualize Your Field from Every Angle
+## 🧭 Visualize your field from every angle
 
 Monitoring crop vigor and diagnosing stress early is essential for preventing yield losses. The Digital Ag solution provides a complete suite of vegetation indices and biophysical variables designed to surface issues quickly and clearly:
 
@@ -22,9 +22,7 @@ Monitoring crop vigor and diagnosing stress early is essential for preventing yi
 - Detect water stress with **NDMI**, helping you identify moisture limitations.
 - Evaluate light-use efficiency and canopy function with **FAPAR** and **FCover**, which provide deeper insight into crop photosynthetic activity and the fraction of ground effectively covered by vegetation.
 
----
-
-## 📖 Time Series Captures Your Field’s Track Record
+## 📖 Time series captures your field’s track record
 
 Stay ahead of crop development and yield risks with continuous, season-long visibility into field performance. The Digital Ag Solution provides one of the industry’s most comprehensive temporal datasets—helping you understand not only what is happening today, but how each field has evolved over time.
 
@@ -36,9 +34,7 @@ For deeper historical patterns and long-term benchmarking, tap into our **low-re
 
 Together, these datasets allow you to analyze multi-season patterns, detect shifts in vigor across years, and uncover insights that support more informed management strategies.
 
----
-
-## 🗺️ Maps to Analyze Field Variability
+## 🗺️ Maps to analyze field variability
 
 The Digital Ag solution provides **Vegetation Field-level Maps** to help you understand in-field variability with clarity and precision. These maps reveal spatial differences in vigor, nutrition, moisture, and canopy structure across every field—enabling you to pinpoint hotspots, identify within-field zones, and target interventions where they will have the greatest impact.
 
@@ -52,16 +48,12 @@ Identify emerging issues at a glance with our **HotSpot Processor**, highlightin
 
 To keep your workflow seamless, save your go-to layers with **Favorite Maps**—complete with your preferred parameters—so you can pull up the right view in seconds.
 
----
-
-## 📊 Weather Indicators to Understand Climatic Conditions
+## 📊 Weather indicators to understand climatic conditions
 
 The Digital Ag solution provides access to weather indicators—**daily and cumulative precipitation**, **temperature**, **GDD**, and more—to understand growth patterns and see how your conditions compare to previous years.
 
 ![Weather](../../assets/agro/digital-ag/weather1.png)
 
 As a result, you get a clear, reliable picture of crop vigor across space and time—capturing how fields respond to weather events and seasonal conditions. Imagery time series and weather data form the foundational inputs for many agronomic and AI modeling approaches, providing both the long-term context and short-term precision needed to anticipate issues.
-
----
 
 --8<-- "snippets/contact-footer.md"

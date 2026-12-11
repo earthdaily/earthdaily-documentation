@@ -12,7 +12,7 @@ keywords:
 #status: new
 ---
 
-## 🛡️ Compliance Check
+## 🛡️ Compliance check
 
 With environmental regulations and sustainability standards tightening worldwide, insurers have a crucial role in ensuring the growers they support meet all legal and environmental requirements.
 
@@ -20,11 +20,9 @@ Compliance checks are no longer optional – but manual, time-consuming processe
 
 Whether you’re tracking land use, monitoring protected zones, or applying your own compliance rules, the Compliance Check module offers a scalable, objective, and customizable approach to evaluate growers' practices across your portfolio.
 
-
-## 📤 Perform a Compliance Check for a New Proposal
+## 📤 Perform a compliance check for a new proposal
 
 ![Compliance schema](../../assets/agro/portfolio/compliance-schema.jpg)
-
 
 ### Input data
 
@@ -40,8 +38,7 @@ The **Compliance Status** reflects the evaluation of all fields within the propo
 
 Explore further details in our [API documentation](/docs/agro/portfolio/Compliance_API.md)
 
-
-### 📋 List of Performed Compliance Checks
+### 📋 List of performed compliance checks
 
 The following list can be fully tailored to match your compliance strategy.  
 
@@ -55,16 +52,13 @@ The following list can be fully tailored to match your compliance strategy.
 | Biomes           | Brazil  | Public Layers                                                                            |
 | Policies Overlap | Brazil  | Evaluate whether the given proposal is overlapping with existing policies from the same grower |
 
-
-### 🛠️ Private Check
+### 🛠️ Private check
 
 If you already have defined geographical restrictions or a preferred/blacklist of users, we can seamlessly integrate your private criteria into the Compliance Check process.
 
 For more information, please [contact](https://earthdaily.com/contact) your Sales Executive.
 
----
-
-## 📊 Visualize Compliance Check Results in  the App
+## 📊 Visualize compliance check results in the app
 
 In today’s landscape, environmental compliance is not just a regulatory requirement — it's a strategic imperative.
 
@@ -76,8 +70,7 @@ The user can either explore the fields in the interactive map or directly dive i
 
 ![Compliance map](../../assets/agro/portfolio/compliance-map-overview.png)
 
-
-### Policies and Fields tables
+### Policies and fields tables
 
 Two different tabs / tables can be displayed: the **Policy Tab** and the **Field Tab**.
 
@@ -85,8 +78,7 @@ By default, the active tab is the Policy one, listing every policies and proposa
 
 On the bottom-right corner, the portfolio's total number of proposals is displayed. The data is updated automatically (for instance when filters are used).
 
-
-#### 📋 Policies Tab Summary
+#### 📋 Policies tab summary
 
 ![Compliance policies](../../assets/agro/portfolio/compliance-policies.jpg)
 
@@ -98,11 +90,9 @@ On the bottom-right corner, the portfolio's total number of proposals is display
 | **Policy Overlap**       |                           |
 | **Status**        | Compliant / Not compliant |
 
-
-#### 🌾 Fields Tab Summary
+#### 🌾 Fields tab summary
 
 ![Compliance fields](../../assets/agro/portfolio/compliance-fields.jpg)
-
 
 | Attribute           | Description                                                                 |
 |---------------------|-----------------------------------------------------------------------------|
@@ -115,13 +105,13 @@ On the bottom-right corner, the portfolio's total number of proposals is display
 | **Area**           | Area of the field     |
 | **Status**        | Compliant / Not compliant |
 
-### Access Field Analysis Details
+### Access field analysis details
 
 Once you have a global view of your field of interest, you'll be able to select the field you would like to look at. 
 
 Fields colored in red (not compliant) or green (compliant) have already been analyzed (either through API only or directly in the App)
 
-#### Require Analysis for a Given Field
+#### Require analysis for a given field
 ![Require field analysis](../../assets/agro/portfolio/compliance-field-analysis-require.png)
 Click on a gray field to perform analysis on it.
 
@@ -129,24 +119,19 @@ A panel will open on the right. Click on the "GENERATE" button on the bottom rig
 
 ![Compliance layers check](../../assets/agro/portfolio/compliance-layers.png)
 
-
-#### Visualize Compliance Results
+#### Visualize compliance results
 Once a compliance analysis has been done on the field you can access all its detail through this right panel. It is divided in three sections:
 
 * **Section 1:** allows you to get global information on your geometry (when you performed the analysis, where it is located, in which biome, is it part of legal amazon...)
 
 ![Compliance layers 2 ](../../assets/agro/portfolio/compliance-layers-2.png)
 
-
 * **Section 2:** allows you to get detail of each compliance item (the layers for which we check the overlap), with the associated detail (% of overlap if any). You can click on the display icon to see the features of the layer that intersect your geometry as well as visualizing the overlap in the map.
 
 ![Compliance layers 3 ](../../assets/agro/portfolio/compliance-layers-3.png)
 
-
 * **Section 3:** allows you to downloaded the PDF of your report with all previous information generated
 
 ![Compliance layers 4 ](../../assets/agro/portfolio/compliance-layers-4.png)
-
-
 
 --8<-- "snippets/contact-footer.md"

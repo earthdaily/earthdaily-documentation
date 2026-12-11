@@ -11,7 +11,7 @@ keywords:
 #status: new
 ---
 
-## 🌱 Detection of Key Phenological Stages
+## 🌱 Detection of key phenological stages
 
 Our phenology processors reliably detect key crop events, giving you a clear picture of each field’s progression through the season and how it compares to historical patterns:
 
@@ -23,9 +23,7 @@ Our phenology processors reliably detect key crop events, giving you a clear pic
 
 These insights eliminate guesswork, optimize scouting, and enable better planning across your entire portfolio.
 
----
-
-## 🔍 Spatial Change Detection
+## 🔍 Spatial change detection
 
 Your fields are constantly changing across the growing season, and some shifts can be easy to miss. The Digital Ag Solution enables you to monitor these dynamics in near real time, helping you quickly identify fields with significant changes and prioritize where to visit first.
 
@@ -35,8 +33,4 @@ The **Change Detection** analytic highlights where conditions within a field are
 
 Learn more about **Change Detection** [here](https://docs.earthdaily.com/agro/library/Change_Index/).
 
----
-
-
 --8<-- "snippets/contact-footer.md"
-

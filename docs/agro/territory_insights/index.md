@@ -132,7 +132,7 @@ Territory Insights addresses this challenge by providing real-time, field-level 
 - **Sales Efficiency**: Adapt segmentation based on growing conditions and improve sales team management through data-driven prioritization
 - **Competitive Advantage**: Stay ahead of market shifts with real-time agricultural intelligence and maintain relevance in high-volatility environments
 
-### Targeted Audience
+### Targeted audience
 
 - **Agricultural Retailers & Cooperatives**: Organizations managing large territories and grower networks seeking to optimize sales team efficiency and input placement strategies
 - **Agronomists & Crop Advisors**: Professionals needing real-time crop insights to provide timely, relevant recommendations across multiple grower accounts
@@ -142,7 +142,7 @@ Territory Insights addresses this challenge by providing real-time, field-level 
 - **Agricultural Auditing Companies**: Firms requiring efficient prioritization of ground survey work and remote harvest monitoring capabilities
 - **Renewable Energy Companies**: Biofuel producers seeking to scale low-carbon sourcing through identification of growers with favorable crop rotation patterns
 
-## 🚜 Product, Modules & Capabilities
+## 🚜 Product, modules & capabilities
 
 <div class="module-container">
   <div class="module-text">
@@ -205,11 +205,11 @@ Territory Insights addresses this challenge by providing real-time, field-level 
   </div>
 </div>
 
-## 🛠 Product Overview
+## 🛠 Product overview
 
 Territory Insights operates as a fully automated, cloud-based service that requires no manual data input from users. The system continuously monitors your territory using satellite imagery and weather data, automatically identifying fields, crops, and growth stages.
 
-### How It Works:
+### How it works:
 
 1. **Territory Setup**: Define your geographic area of interest (state, county, or custom boundary)
 2. **Automated Monitoring**: AI models continuously analyze satellite imagery to identify crops and emergence
@@ -217,14 +217,14 @@ Territory Insights operates as a fully automated, cloud-based service that requi
 4. **Insight Delivery**: Consolidated reports and alerts delivered through data export, dashboards, APIs, or integrated into existing systems
 5. **Action**: Sales teams receive prioritized lists of location, optimal timing windows, and tailored messaging for maximum engagement
 
-### Key Differentiators:
+### Key differentiators:
 
 - **Zero Manual Input**: Unlike traditional field monitoring that requires growers to upload field boundaries or self-report planting dates, Territory Insights automatically generates all intelligence
 - **Predictive Not Just Reactive**: Forecasts growth stages days in advance rather than just reporting current status
 - **Scale Without Complexity**: Monitor hundreds of thousands of fields across entire territories with the same ease as monitoring a single field
 - **Agronomic Context**: Insights come with clear and factural explanations of why they matter and what actions to take
 
-## 📊 Data & Analytics Coverage
+## 📊 Data & analytics coverage
 
 ### Analytics
 
@@ -236,7 +236,6 @@ Territory Insights operates as a fully automated, cloud-based service that requi
 - Crop vigor and health assessment
 - [Predictive disease risk](../library/disease_risk.md) for application timing optimization
 - [Yield potential scoring](../library/In-season_Potential_Score.md) relative to historical averages and current season conditions
-
 
 **Weather Integration:**
 
@@ -254,7 +253,7 @@ Territory Insights operates as a fully automated, cloud-based service that requi
 - Historical performance patterns
 - Crop rotation pattern analysis
 
-### Data Coverage
+### Data coverage
 
 **Geographic Coverage:**
 
@@ -279,9 +278,9 @@ Territory Insights operates as a fully automated, cloud-based service that requi
 - Multi weather datasets
 - Other public reference datasets
 
-## 🔗 Support & Resources
+## 🔗 Support & resources
 
-### Use Case Examples:
+### Use case examples:
 
 <div class="compact-grid">
   <div class="compact-card">

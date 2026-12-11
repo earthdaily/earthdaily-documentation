@@ -36,7 +36,7 @@ EarthDaily Constellation (EDC) is a systematic, global change-detection mission 
 | Number of Satellites | 9 (+ 1 in-orbit spare) |
 | Orbit | Sun-synchronous; <br> Local Equatorial Crossing Time (at the equator): 10:15 a.m. and 10:45 a.m. (E) |
 | Orbit Control | Precisely maintained for consistent viewing over mission life |
-| Ground Sample Distance <br> (At Reference Altitude) | VNIR: 5 m · SWIR: 95 m · TIR: 120 m |
+| Native Pixel Sampling <br> (At Reference Altitude) | VNIR: 5 m · SWIR: 95 m · TIR: 120 m |
 | Swath Width | 240 km VNIR, SWIR, TIR |
 | Spacecraft Mass | 215 kg |
 | Nominal Altitude | 608 km |
@@ -51,21 +51,62 @@ EarthDaily Constellation (EDC) is a systematic, global change-detection mission 
 
 EarthDaily satellites carry 22 bands imaged at nadir:
 
-- **11 visible and near-infrared (VNIR) bands** at 5 m native GSD, designed for vegetation monitoring, land use classification, and water quality assessment.
-- **6 shortwave infrared (SWIR) bands** at 95 m native GSD, optimized for soil and moisture characterization, atmospheric correction, and mapping of snow, ice, and minerals.
-- **5 thermal infrared (TIR) bands** at 120 m native GSD, used for land surface temperature retrievals, wildfire detection, and emission monitoring.
+- **11 visible and near-infrared (VNIR) bands** at 5 m native pixel sampling, designed for vegetation monitoring, land use classification, and water quality assessment.
+- **6 shortwave infrared (SWIR) bands** at 95 m native pixel sampling, optimized for soil and moisture characterization, atmospheric correction, and mapping of snow, ice, and minerals.
+- **5 thermal infrared (TIR) bands** at 120 m native pixel sampling, used for land surface temperature retrievals, wildfire detection, and emission monitoring.
 
-EarthDaily employs a push-broom sensor with time-delayed integration to improve the Signal-to-Noise (SNR) ratio. Additionally, to further enhance the SNR, several bands are binned to improve the overall pixel SNR.
+EarthDaily employs a push-broom sensor with time-delayed integration to improve the Signal-to-Noise (SNR) ratio. Additionally, to further enhance the SNR, several bands are binned to improve the overall pixel SNR, as detailed in [Spatial Resolution](#1112-spatial-resolution) below.
+
+The central wavelength and bandwidth of the VNIR spectral bands are indicated in the table below. Wavelength information for the SWIR and TIR will be released at full operations. 
+
+| Band Name | Central Wavelength (nm) | Bandwidth (nm) |
+|---|---|---|
+| Coastal | 442.5 | 21 |
+| Blue | 492 | 66 |
+| Aqua | 530 | 20 |
+| Green | 559.5 | 37 |
+| Yellow | 605 | 40 |
+| Red | 664.5 | 40 |
+| Red Edge 1 | 703.8 | 17 |
+| Red Edge 2 | 740 | 16 |
+| Red Edge 3 | 781.5 | 23 |
+| Near Infrared | 864 | 36 |
+| Water Vapour 1 | 912 | 30 |
+
+
+Figure 1 shows how the EDC spectral bands align with the atmospheric transmission function.
+<!-- from a file in docs/data/ -->
+![EDC Spectral Bands](../assets/data/edc_spectral_dark.png)
+
+*Figure 1. Relationship between EDC spectral bands (colours) and atmospheric transmissivity (light gray)*
+
+##### 1.1.1.2 Spatial Resolution
+
+The EarthDaily Constellation collects imagery at a defined native pixel sampling and delivers products at a product pixel sampling optimized for radiometric quality.
+
+| Band | Native Pixel Sampling | Product Pixel Sampling |
+|---|---|---|
+| Coastal | 5 | 20 |
+| Blue | 5 | 5 |
+| Aqua | 5 | 10 |
+| Green | 5 | 5 |
+| Yellow | 5 | 10 |
+| Red | 5 | 5 |
+| Red Edge 1 | 5 | 10 |
+| Red Edge 2 | 5 | 10 |
+| Red Edge 3 | 5 | 10 |
+| Near Infrared | 5 | 5 |
+| Water Vapour 1 | 5 | 20 |
 
 
 ### 1.2 Constellation, Revisit, and Systematic Collections
 
-EDC uses a systematic collection strategy to image the entire Earth's landmass (except Antarctica and select small islands) and the coastal regions up to 100 km offshore from the coastal land area.
+EDC uses a systematic collection strategy to image the entire Earth's landmass (except Antarctica and select small islands) and the coastal regions up to 20 km offshore from the coastal land area.
 
 <!-- from a file in docs/data/ -->
 ![EDC Collection Strategy](../assets/data/edc-collection-strategy.png)
 
-*Figure 1.  EDC's systematic collection strategy: (Grey) landmass and (Blue) coastal regions*
+*Figure 2.  EDC's systematic collection strategy: (Grey) landmass and (Blue) coastal regions*
 
 ### 1.3 Calibration & Validation
 
@@ -106,8 +147,8 @@ The table below summarizes EDC product levels. For how Pull and Push subscriptio
 | Product | Level | Correction | Radiometry | Subscription Options | Description | Usage |
 |---|---|---|---|---|---|---|
 | AiRD | L2A | Precision | Surface reflectance | Pull, Push | BOA surface reflectance product standardized with stable radiometry, consistent geolocation, and automated QA. 9 bands, precision corrected, 16-bit | Science-grade monitoring, time-series analysis, and fusion with heritage sensors (Landsat, Sentinel-2) |
-| Rapid | L1C | Systematic | TOA reflectance | Pull, Push | Scaled TOA reflectance. Consists of 4 spectral bands, processed using systematic correction, 8-bit | Delivers the spectral signatures essential for vessel detection, wake analysis, and coastal change identification. Monitor oil slicks and related parameters, sediment plumes, algal blooms, port infrastructure, and anomaly heat signatures.  |
-| Primary | L1C | Precision | TOA reflectance | Pull, Push | Scaled TOA reflectance product. Consists of 20 spectral bands, processed using precision correction. 16-bit | Scientific users who require access to calibrated TOA reflectance prior to atmospheric correction |
+| Rapid | L1C | Systematic | TOA reflectance | Pull, Push | Scaled TOA reflectance. Consists of 4 spectral bands, processed using systematic correction, 16-bit | Delivers the spectral signatures essential for vessel detection, wake analysis, and coastal change identification. Monitor oil slicks and related parameters, sediment plumes, algal blooms, port infrastructure, and anomaly heat signatures.  |
+| Primary | L1C | Precision | TOA reflectance | Pull, Push | Scaled TOA reflectance product. Consists of 11 spectral bands (baseline) with optional SWIR and TIR add-ons, processed using precision correction. 16-bit | Scientific users who require access to calibrated TOA reflectance prior to atmospheric correction |
 
 ### 2.2 AI-Ready Product Specification
 
@@ -119,9 +160,9 @@ The AI-Ready Data (AiRD) product delivers pre-calibrated, standardized, and anal
 | Processing Method | Precision Correction |
 | Radiometric Interpretation | Surface Reflectance |
 | Product Components | Image Files (Cloud-optimized GeoTIFF) — one per band<br>Thumbnail File (PNG)<br>Quality Mask File (Cloud-optimized GeoTIFF)<br>Saturation Mask Files (Cloud-optimized GeoTIFF, one per band)<br>Atmospheric Parameters File (Cloud-optimized GeoTIFF)<br>Pixel Processing File (Cloud-optimized GeoTIFF)<br>Solar Angles File (Cloud-optimized GeoTIFF)<br>View Angles File (Cloud-optimized GeoTIFF)<br>README File (Text) |
-| Included Bands and Product Sampling | 5 m — Blue, Green, Red, Near Infrared<br>10 m — Aqua, Yellow, Red Edge 1, Red Edge 2, Red Edge 3 |
+| Included Bands and Product Pixel Sampling | 5 m — Blue, Green, Red, Near Infrared<br>10 m — Aqua, Yellow, Red Edge 1, Red Edge 2, Red Edge 3 |
 | Data Type | 16-bit unsigned integer |
-| Product Size | 20×120 = 2400 km² |
+| Product Size | 20 km × 120 km = 2400 km² |
 | Compression | LZW |
 | Blackfill | Products are black-filled in areas where not all bands overlap |
 | Resampling Kernel | Cubic Convolution |
@@ -139,9 +180,9 @@ The Rapid imagery product is an L1C scaled Top-of-Atmosphere reflectance orthoim
 | Processing Method | Systematic Correction |
 | Radiometric Interpretation | Top-of-Atmosphere Reflectance |
 | Product Components | Solar Angles File (Cloud-optimized GeoTIFF)<br>View Angles File (Cloud-optimized GeoTIFF)<br>README File (Text) |
-| Included Bands and Product Sampling | 5 m resolution — Blue, Green, Red, Near Infrared |
-| Data Type | 8-bit unsigned integer |
-| Product Size | 20×120 = 2400 km² (5 m, 10 m, and 20 m bands) |
+| Included Bands and Product Pixel Sampling | 5 m — Blue, Green, Red, Near Infrared |
+| Data Type | 16-bit unsigned integer |
+| Product Size | 20 km × 120 km = 2400 km² |
 | Compression | LZW |
 | Blackfill | Products are black-filled in areas where not all bands overlap |
 | Resampling Kernel | Cubic Convolution |
@@ -158,9 +199,9 @@ The Primary product is a Scaled, Top-of-Atmosphere (TOA) Reflectance Product. Th
 | Processing Method | Precision Correction |
 | Radiometric Interpretation | Top-of-Atmosphere Reflectance |
 | Product Components | Image Files (Cloud-optimized GeoTIFF, one per band)<br>Thumbnail File (PNG)<br>Quality Mask File (Cloud-optimized GeoTIFF)<br>Saturation Mask Files (Cloud-optimized GeoTIFF, one per band)<br>Solar Angles File (Cloud-optimized GeoTIFF)<br>View Angles File (Cloud-optimized GeoTIFF)<br>README File (Text) |
-| Included Bands and Product Sampling | 5 m resolution — Blue, Green, Red, Near Infrared<br>10 m resolution — Aqua, Yellow, Red Edge 1, Red Edge 2, Red Edge 3<br>20 m resolution — Coastal, Water Vapour 1 |
+| Included Bands and Product Pixel Sampling | 5 m — Blue, Green, Red, Near Infrared<br>10 m — Aqua, Yellow, Red Edge 1, Red Edge 2, Red Edge 3<br>20 m — Coastal, Water Vapour 1 |
 | Data Type | 16-bit unsigned integer |
-| Product Size | 20×120 = 2400 km² (5 m, 10 m, and 20 m bands) |
+| Product Size | 20 km × 120 km = 2400 km² |
 | Compression | LZW |
 | Blackfill | Products are black-filled in areas where not all bands overlap |
 | Resampling Kernel | Cubic Convolution |
@@ -527,17 +568,17 @@ where \(L(\rho)\) is the TOA radiance, \(L_p(\rho)\) is the path radiance, \(\ta
 **Ground Control Points (GCP)**
 : Ground features identified in a remote sensing image, whose geographic location is known, to within some uncertainty, from some ground truth such as a reference image.
 
-**Ground Sample Distance**
-: The distance between adjacent pixels in acquired imagery, as measured on the ground. It is an intrinsic quality of the imagery that depends on the characteristics of the imager and the position and orientation of the remote sensing platform.
-
 **Nadir**
 : The location on the Earth's surface through which the line from the centre of the satellite to the centre of the Earth runs.
+
+**Native Pixel Sampling**
+: The distance between adjacent pixels in acquired imagery, as measured on the ground at time of collection. It is an intrinsic quality of the imagery that depends on the characteristics of the imager and the satellite's orbit altitude. Compare with Product Pixel Sampling.
 
 **Orthorectification**
 : The process of projecting remote sensing imagery onto a map grid so that pixels appear as though they are viewed from a point normal to the Earth's surface.
 
-**Product Sampling**
-: The distance between adjacent pixels in a map-projected file. It is a characteristic of the processed product and not an intrinsic quality of the acquired imagery.
+**Product Pixel Sampling**
+: The distance between adjacent pixels in a map-projected file. It is a characteristic of the processed product and not an intrinsic quality of the acquired imagery. Compare with Native Pixel Sampling.
 
 **Pushbroom Imaging**
 : A paradigm for acquiring satellite imagery in which a line of sensors in the across-track direction scans the along-track direction as the spacecraft proceeds along its orbit.

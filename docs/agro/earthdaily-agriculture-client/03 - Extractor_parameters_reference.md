@@ -291,6 +291,13 @@ Wraps the Geosys `/field-borders/v1/AutomaticBoundary` endpoint. Consumes a Data
 |---|---|---|
 | `start_date` | `None` | Risk assessment period start |
 | `end_date` | `None` | Risk assessment period end |
+| `kpi_filter` | `None` | KPI aggregation rules applied to the daily disease series (see [`05 - Extractor_kpi_reference.md`](05%20-%20Extractor_kpi_reference.md)) |
+| `publish_af` | `False` | Publish analytic feature. Sends the entity id, which must then be a platform SeasonField id |
+
+The entity id is sent to the API only when `publish_af=True`. The CropRisk processor treats
+it as a platform SeasonField id and answers 400 "SeasonField '<id>' does not exist" for any
+other id, so leave `publish_af=False` for fields that come from outside the platform. Results
+carry the entity id either way.
 
 ---
 
@@ -367,10 +374,10 @@ holds the average recomputed over the years kept. `historical_average_emergence`
 | Parameter | Default | Description |
 |---|---|---|
 | `harvest_type` | `"INSEASON_HARVEST"` | Detection type — see below |
-| `season_duration` | `120` | Season length in days |
+| `season_duration` | `120` | Season length in days (1–365) |
 | `season_start_day` | `1` | Season start day of month |
 | `season_start_month` | `4` | Season start month (1-12) |
-| `year` | `2025` | Target year |
+| `year` | `2025` | Target year (2000–2100) |
 | `data_source` | `"LR"` | Data source: `LR` or `MR` |
 | `publish_af` | `False` | Publish analytic feature |
 
@@ -612,7 +619,7 @@ kpi_filter=None,           # dict with KPI aggregation rules
 
 Used by: VegationTs, MRTS, Weather
 
-See [here](05%20-%20Extractor_kpi_reference.md) for more details.
+See [here](04%20-%20Extractor_kpi_reference.md) for more details.
 
 ### Data source
 

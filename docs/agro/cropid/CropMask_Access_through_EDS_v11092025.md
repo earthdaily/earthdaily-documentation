@@ -10,13 +10,12 @@ keywords:
 ---
 <meta property="og:title" content="This page presents the Crop Mask API (STAC) to access Crop Mask Layer..">
 
-## 🗺️ Crop Mask API (STAC) Documentation
+## 🗺️ Crop mask API (STAC) documentation
 
 The Crop Mask API provides access to **public** and **private crop mask layers**. These datasets can be used for agricultural monitoring, land classification, and crop analytics.  
 
 The API is built on top of the **EarthDaily platform** and follows the [STAC (SpatioTemporal Asset Catalog)](https://stacspec.org/) standard.
 
----
 ## 🔐 Authentication
 
 - **Endpoint:**  
@@ -31,8 +30,6 @@ The API is built on top of the **EarthDaily platform** and follows the [STAC (Sp
   Authorization: Bearer <access_token>
   ```
 
----
-
 ## 📚 Collections
 
 - **Public Crop Mask** → `public-crop-mask`  
@@ -46,14 +43,11 @@ The API is built on top of the **EarthDaily platform** and follows the [STAC (Sp
 
   All layers are referenced in one place for convenience, enabling seamless analysis of historical trends, crop rotations, and year-over-year changes — without the need to manage multiple data sources.  
 
-
 - **Private Crop Mask (EDAgro Analytics)** → `edagro-analytics-crops-layer`  
 
   The **private collection** contains crop mask layers computed **during the growing season**, enabling enabling data-driven decisions based on crop-specific analytics. 
 
-
-
-## 🔍 Search for Crop Mask Items
+## 🔍 Search for crop mask items
 
 **Endpoint:**  
   `GET https://api.earthdaily.com/platform/v1/stac/search`  
@@ -63,7 +57,6 @@ The API is built on top of the **EarthDaily platform** and follows the [STAC (Sp
   - `bbox` → Bounding box filter `[minLon, minLat, maxLon, maxLat]`  
   - `datetime` → Date or date range (`YYYY-MM-DD` or `YYYY-MM-DD/YYYY-MM-DD`)  
   - `limit` → Maximum number of results  
-
 
 **Response Example:**
   
@@ -92,8 +85,7 @@ The API is built on top of the **EarthDaily platform** and follows the [STAC (Sp
 }
 ```
 
-
-## 💼 Downloading a Crop Mask
+## 💼 Downloading a crop mask
 
 1. Perform a search on the `edagro-analytics-crops-layer` collection.  
 2. From the response, identify the `assets` section.  
@@ -105,9 +97,7 @@ The API is built on top of the **EarthDaily platform** and follows the [STAC (Sp
 - **Response:**  
   A binary GeoTIFF file that can be opened in GIS software or processed with remote sensing libraries.  
 
----
-
-## 🛠 Error Handling
+## 🛠 Error handling
 
 | Status Code | Meaning                            |
 |-------------|------------------------------------|
@@ -117,14 +107,10 @@ The API is built on top of the **EarthDaily platform** and follows the [STAC (Sp
 | `429`       | Too many requests – rate limited   |
 | `500`       | Internal server error              |
 
----
-
-## ⚙️ Best Practices
+## ⚙️ Best practices
 
 - Apply **filters** (`bbox`, `datetime`) to reduce query size.  
 - Cache authentication tokens until expiry.  
 - Request access to `edagro-analytics-crops-layer` to access any dataset.  
-
-
 
 --8<-- "snippets/contact-footer.md"

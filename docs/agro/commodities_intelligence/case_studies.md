@@ -9,11 +9,11 @@ keywords:
   - crop failure
 ---
 
-## 🎯 Success Cases
+## 🎯 Success cases
 
 Below are a few recent examples where EarthDaily data and analysis have led to a much earlier understanding of production concerns and adjustments in forecasted yields by market drivers.
 
-### 2022 Brazil Soybeans Case Study
+### 2022 Brazil soybeans case study
 
 **Drought in Center-South and Average Yields in Center-North Lead to Lower Production**
 
@@ -29,8 +29,7 @@ EarthDaily decreased Yield Forecasts in December well before CONAB and USDA reac
 
 ![Hot and Dry start conditions](../../assets/agro/commodities-intelligence/2022-brazil-yield-forecast.png)
 
-
-### 2023 Canadian Durum Wheat Case Study
+### 2023 Canadian durum wheat case study
 
 **Early Season Heat and Dryness Shortens the Growing Season**
 
@@ -44,8 +43,7 @@ Seeing these trends early allowed us to point out a crop failure well in advance
 
 ![Early Forecast Change](../../assets/agro/commodities-intelligence/2023-canada-wheat-numbers.png)
 
-
-### 2024 Russian Winter Wheat Case Study
+### 2024 Russian winter wheat case study
 
 **Extremely wet start of the cycle**
 
@@ -69,7 +67,4 @@ Weather insights and some analogies with the very poor 2012 crop vigor allowed u
 
 ![Additional analysis](../../assets/agro/commodities-intelligence/picture10.png)
 
-
-
 --8<-- "snippets/contact-footer.md"
-

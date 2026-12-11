@@ -1,76 +1,68 @@
 ---
 title: Agriculture
-description: EarthDaily's agricultural intelligence solutions for digital ag, crop monitoring, portfolio management, parametric insurance, crop identification and territory insights.
+description: EarthDaily Agriculture products - Crop Signals, Agronomy Intelligence, Production Intelligence and Event & Loss Intelligence.
 keywords:
   - agriculture
-  - Digital Ag
+  - Crop Signals
+  - Agronomy Intelligence
+  - Production Intelligence
+  - Event & Loss Intelligence
   - crop monitoring
-  - portfolio management
-  - parametric insurance
-  - crop identification
-  - Territory Insights
-  - commodities intelligence
+  - satellite analytics
 hide:
   - navigation
   - toc
 ---
 
+# Agriculture
+
 ![Agriculture Solutions](../assets/LoB_logo_Agriculture@4x.webp){ width="200" align=left }
 
-Explore our comprehensive suite of agricultural intelligence solutions designed to transform decision-making in agriculture, insurance, and commodity markets.
+Four products built on one satellite and weather analytics stack: from raw field signals you build on yourself, to crop supply estimates, to independent evidence on loss and exposure, to field-level agronomy.
 
-<div class="grid cards fixed-3-col" markdown>
+<div class="grid cards fixed-2-col" markdown>
 
--   :material-package-variant:{ .lg .middle } __Digital Ag__
-
-    ---
-
-    Advanced data extraction and analytics platform for agricultural monitoring and field-level analysis.
-
-    [:octicons-arrow-right-24: Learn more](digital_ag/index.md)
-
--   :material-chart-line:{ .lg .middle } __Crop Intelligence__
+-   :material-satellite-variant:{ .lg .middle } __Crop Signals__
 
     ---
 
-    Real-time crop monitoring and vegetation analysis.
+    Calibrated imagery, field primitives, weather and vegetation analytics, delivered by API to build into your own products and models.
 
-    [:octicons-arrow-right-24: Learn more](commodities_intelligence/index.md)
+    [:octicons-arrow-right-24: Learn more](crop-signals/index.md)
 
--   :material-monitor-dashboard:{ .lg .middle } __Portfolio Management__
-
-    ---
-
-    Complete portfolio analysis with smart underwriting, historical assessment, environmental compliance, and in-season monitoring.
-
-    [:octicons-arrow-right-24: Learn more](portfolio/index.md)
-
--   :material-compare-remove:{ .lg .middle } __Parametric Insurance__
+-   :material-chart-line:{ .lg .middle } __Production Intelligence__
 
     ---
 
-    Imagery and Weather agricultural parametric insurance indexes for smart risk management.
+    Independent area, yield and production estimates from country to catchment, for everyone who buys, prices or takes delivery of the crop.
 
-    [:octicons-arrow-right-24: Learn more](parametric/index.md)
+    [:octicons-arrow-right-24: Learn more](production-intelligence/index.md)
 
--   :material-map-search:{ .lg .middle } __Crop identification__
+-   :material-shield-check-outline:{ .lg .middle } __Event & Loss Intelligence__
+
+    ---
+
+    Defensible, satellite-based evidence on crop loss, exposure and compliance for insurers, reinsurers, lenders and certifiers.
+
+    [:octicons-arrow-right-24: Learn more](event-loss-intelligence/index.md)
+
+-   :material-sprout:{ .lg .middle } __Agronomy Intelligence__
 
     ---
 
-    AI-powered crop type identification across the US, Brazil, and Western Europe with field-level accuracy.
+    Field and territory monitoring that shows ag retailers, advisors, input makers and seed companies which acres need attention, and when.
 
-    [:octicons-arrow-right-24: Learn more](cropid/index.md)
-
-
--   :material-target-variant:{ .lg .middle } __Territory Insights__
-
-    ---
-    
-    Automated Crop Intelligence for Smarter Sales
-
-    [:octicons-arrow-right-24: Learn more](territory_insights/index.md)
-
+    [:octicons-arrow-right-24: Learn more](agronomy-intelligence/index.md)
 
 </div>
 
+## Looking for a former product?
 
+| Former product | Now part of |
+|----------------|-------------|
+| Crop identification | [Crop Signals](crop-signals/index.md) |
+| Digital Ag | [Crop Signals](crop-signals/index.md), [Production Intelligence](production-intelligence/index.md) and [Agronomy Intelligence](agronomy-intelligence/index.md) |
+| Territory Insights | [Agronomy Intelligence](agronomy-intelligence/index.md) |
+| Crop Intelligence | [Production Intelligence](production-intelligence/index.md) |
+| Portfolio Management | [Event & Loss Intelligence](event-loss-intelligence/index.md) |
+| Parametric insurance | [Event & Loss Intelligence](event-loss-intelligence/index.md) |

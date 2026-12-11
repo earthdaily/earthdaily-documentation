@@ -34,7 +34,7 @@ import earthdaily.agriculture
 
 The package installs into the shared `earthdaily` namespace, alongside sibling packages
 such as [`earthdaily-earthone`](https://pypi.org/project/earthdaily-earthone/).
-Python 3.10–3.12 is supported.
+Python 3.10–3.14 is supported (3.12.x recommended).
 
 ## Quick start
 

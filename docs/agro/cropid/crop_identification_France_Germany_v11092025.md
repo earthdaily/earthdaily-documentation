@@ -10,7 +10,7 @@ keywords:
 ---
 <meta property="og:title" content="Discover EarthDaily's scalable crop classification solution for Western Europe leveraging remote crops monitoring and AI. Real-time crop maps, and seamless API delivery for agriculture.">
 
-## 🌍 Available Across France, UK & Germany
+## 🌍 Available across France, UK & Germany
 
 The EarthDaily Crop Identification product is fully operational across **France, UK and Germany**, providing in-season crop classification at national scale. From the Beauce plains to Bavaria, the solution delivers timely, consistent, and high-resolution insights into crop distribution—supporting decision-making in three of Europe’s largest and most diverse agricultural producers.
 
@@ -26,7 +26,6 @@ The EarthDaily Crop Identification product is fully operational across **France,
 | Sugar Beet |  | Sugar Beet |
 | Sunflower |  |  |
 
-
 Additional crops can be supported upon request or as part of our product roadmap.
 
 <div class="grid cards" markdown>
@@ -36,9 +35,7 @@ Additional crops can be supported upon request or as part of our product roadmap
 
 </div>
 
----
-
-## ⌛ In-Season Deliveries
+## ⌛ In-season deliveries
 
 Crop Identification layers are updated progressively throughout the growing season, enabling early and reliable identification of crop types. It is designed for in‑season decision making, not just post‑harvest analysis.  
 
@@ -50,9 +47,7 @@ Crop Identification layers are updated progressively throughout the growing seas
 
 Additional delivery dates can be added upon request. These in-season deliveries enable monitoring of planted areas, detection of acreage variations, and dynamic adjustment of supply and production forecasts.
 
----
-
-## 🎯 Model Performance
+## 🎯 Model performance
 
 Our AI models deliver high accuracy across major crops in both France and Germany. Typical F1 score ranges under operational conditions are:
 
@@ -66,15 +61,11 @@ Our AI models deliver high accuracy across major crops in both France and German
 | Sugar Beet: 0.81-0.94 |  | Sugar Beet: 0.85 |
 | Sunflower: 0.62-0.88 |  |  |
 
----
-
-## 📅 Historical Layers
+## 📅 Historical layers
 
 To support long-term analysis, we provide historical crop classification layers starting from **2019**, leveraging public EU datasets. Centralizing all layers simplifies the analysis of crop rotations, land-use patterns, and annual changes, creating reliable historical coverage where none is available.
 
----
-
-## 🔧 Flexible Delivery Options
+## 🔧 Flexible delivery options
 
 Our product is designed for easy integration into your workflows, with two API-based delivery mechanisms:  
 
@@ -83,8 +74,6 @@ Our product is designed for easy integration into your workflows, with two API-b
 
 Both options are scalable, reliable, and built to fit directly into your data pipeline.  
 Explore full technical specifications in our [API Documentation](../library/FieldLevel_CropMask_API_v11092025.md/).
-
----
 
 ## ❓ FAQ
 
@@ -110,8 +99,4 @@ Explore full technical specifications in our [API Documentation](../library/Fiel
 
     The coverage spans the entire territories of France, UK and Germany.
     
----
-
-
-
 --8<-- "snippets/contact-footer.md"

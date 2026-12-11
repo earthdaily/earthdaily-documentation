@@ -8,4 +8,5 @@ mkdocstrings-sourcelink
 mkdocs-encryptcontent-plugin
 tiktoken
 earthdaily-earthone
-earthdaily-agriculture==2.7.0
+earthdaily==2.1.0
+earthdaily-agriculture==2.8.0

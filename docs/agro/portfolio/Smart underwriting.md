@@ -12,8 +12,7 @@ keywords:
 #status: new
 ---
 
-## 📝 Smart Underwriting
-
+## 📝 Smart underwriting
 
 Underwriting agricultural insurance can be challenging due to incomplete, inconsistent, or unreliable data provided by growers. Also, information often varies widely from one grower to another, making it difficult to get homogeneous risk assessment across the portfolio. Satellite imagery helps overcome these gaps by offering a consistent, objective view of each field’s history and performance.
 
@@ -21,7 +20,7 @@ The Smart Underwriting module empowers underwriters with key insights to evaluat
 
 Insurance decision-makers can access portfolio dashboards to gain a clear view of risk distribution across their entire book of business.
 
-## 📤 Get Historical Assessment for a New Proposal
+## 📤 Get historical assessment for a new proposal
 
 ![Historical Assessment Schema](../../assets/agro/portfolio/historical-assessment-overview-schema.jpg)
 
@@ -35,8 +34,7 @@ When evaluating a new proposal during underwriting, few key details need to be g
 
 Explore further details in our [API documentation](https://docs.earthdaily.com/agro/portfolio/Historical_Assessment_API/).
 
-
-### 📊 Historical Assessment Analytics
+### 📊 Historical assessment analytics
 
 The following analytics are computed over the submitted proposals:
 
@@ -47,8 +45,7 @@ The following analytics are computed over the submitted proposals:
 | First-year Cropping Detection | This analytic identifies newly cultivated fields that may carry higher risk, helping to make informed underwriting decisions.                    | Link to Analytic Library |
 | Season Failure Detection    | This analytic spots fields with track records of crop failure over history to detect underlying risk.                                            | Link to Analytic Library |
 
----
-## 📈 Proposals & Field-level Dashboard for Analysts
+## 📈 Proposals & field-level dashboard for analysts
 
 The results of the analysis are also available on a web-based dashboard for Analysts with detailed metrics at the proposal level and granular insights down to individual fields.
 
@@ -60,8 +57,7 @@ By default, as the Executive dashboard, the Analyst dashboard displays data for 
 
 On the bottom-right corner, the portfolio's total number of proposals is displayed. The data is updated automatically (for instance when filters are used).
 
-
-### 📋 Policies Tab Summary
+### 📋 Policies tab summary
 
 ![Policies tab](../../assets/agro/portfolio/histassess-policies.jpg)
 
@@ -76,8 +72,7 @@ On the bottom-right corner, the portfolio's total number of proposals is display
 | First Year Cropping | • YES – At least one field is newly cropped <br> • TO BE ANALYZED – Uncertain <br> • NO – All fields have cropping history |
 | Crop Failure        | • YES - if at least one field experienced crop failure                      |
 
-
-### 🌾 Fields Tab Summary
+### 🌾 Fields tab summary
 
 ![Fields tab](../../assets/agro/portfolio/histassess-fields.jpg)
 
@@ -98,10 +93,7 @@ By double-clicking (or clicking on the Analyze button), you can dive deeper into
 
 ![Historical assessment NDVI map](../../assets/agro/portfolio/histassess-ndvi-map.jpg)
 
----
-
-## 📈 Portfolio Dashboard for Executives
-
+## 📈 Portfolio dashboard for executives
 
 The portfolio dashboard helps assess the overall composition of the portfolio – based on historical assessments analysis over all the submitted proposals – and supports informed decisions on adjusting risk exposure.
 
@@ -109,7 +101,7 @@ Satellite images unlock consistent and scalable risk assessment across the entir
 
 ![Historical assessment portfolio](../../assets/agro/portfolio/histassess-portfolio.jpg)
 
-### 📖 Potential Score Section
+### 📖 Potential score section
 
 The Potential Score section illustrates the distribution of proposals across score categories, helping evaluate performance levels:
 
@@ -118,9 +110,7 @@ The Potential Score section illustrates the distribution of proposals across sco
 
 Depending on the composition (low, medium, high), the insurer can adjust underwriting strategy.
 
----
-
-### 📊 Risk Score Section
+### 📊 Risk score section
 
 The Risk Score section shows how proposals are distributed across risk categories, revealing seasonal performance stability:
 
@@ -128,6 +118,5 @@ The Risk Score section shows how proposals are distributed across risk categorie
 - A dominant “HIGH” category = high seasonal variability.
 
 This supports strategy adaptation and defining further risk acceptance guidelines.
-
 
 --8<-- "snippets/contact-footer.md"

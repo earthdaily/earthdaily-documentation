@@ -29,7 +29,7 @@ The EarthDataStore (EDS) is a STAC-compliant ecosystem which allows users to acc
 
 ## EarthDaily Python Client
 
-While we allow for access through direct STAC API endpoints, we also maintain the EarthDaily Python Client which is documented in this directory. That client can be installed via [PyPI](https://pypi.org/project/earthdaily/) with
+While we allow for access through direct STAC API endpoints, we also maintain the [EarthDaily Python Client](python-client/index.md). It can be installed from [PyPI](https://pypi.org/project/earthdaily/) with
 
 ```
 pip install earthdaily
@@ -46,6 +46,6 @@ pip install earthdaily
     - [EarthPlatform UI](uis/earthplatform.md)
     - [EarthMosaics Ordering UI](uis/earthmosaics.md)
   - [API Guide](api/index.md)
+  - [EarthDaily Client](python-client/index.md)
   - [Analytic Examples](examples.md)
-  - [Developer Resources](https://earthdaily.github.io/earthdaily-python-client/main/)
 

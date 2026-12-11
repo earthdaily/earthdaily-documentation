@@ -61,6 +61,7 @@ Every key `WorkflowManager` reads, generated from `services/workflow_schema.py`.
 
 | Key | Type | What it does |
 |---|---|---|
+| `auth_provider` | `auth0` or `geosys` | auth0 (default) or geosys: identity provider for the run; APIs refusing Auth0 stay on Geosys |
 | `column_mapping` | mapping | canonical field -> your column (id, geometry, crop, ...); GLOBAL: no per-step override |
 | `export_format` | `csv` or `parquet` | csv (default) or parquet, for every step; a step-level key overrides it |
 | `export_manifest` | bool | also write a `<prefix>_manifest_<ts>.json` next to each export |

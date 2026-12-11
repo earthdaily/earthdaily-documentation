@@ -11,7 +11,7 @@ keywords:
 ---
 <meta property="og:title" content="Discover EarthDaily’s scalable crop classification solution for Brazil leveraging remote crops monitoring and AI. Real-time crop maps, Safrinha crops mapping, and seamless API delivery for agriculture.">
 
-## 🌍 Available Across Brazil’s Major Agricultural Zones
+## 🌍 Available across Brazil’s major agricultural zones
 
 EarthDaily Crop Identification product delivers accurate, in-season crop classification at national scale, covering Brazil’s agricultural regions.
 From **Mato Grosso to Paraná**, and spanning both **Safra** and **Safrinha** cycles, the product provides near real-time visibility into what’s growing—supporting critical decisions in one of the world’s largest and most dynamic agricultural economies.
@@ -22,7 +22,6 @@ From **Mato Grosso to Paraná**, and spanning both **Safra** and **Safrinha** cy
 
 Additional crops can be supported upon request or as part of our product roadmap.
 
-
 <div class="grid cards" markdown>
 
 - ![Brazil Rio Grande Do Sul 2025](../../assets/agro/crop-identification/brazil-riograndedosul-safra24-25.png)
@@ -30,9 +29,7 @@ Additional crops can be supported upon request or as part of our product roadmap
 
 </div>
 
----
-
-## ⌛ In-Season Deliveries
+## ⌛ In-season deliveries
 
 To support timely decisions throughout the growing season, crop classification layers are delivered in **two stages per cropping cycle**. This phased approach provides progressively refined insights as new satellite and weather data become available.
 
@@ -47,9 +44,7 @@ To support timely decisions throughout the growing season, crop classification l
 
 Each delivery reflects the most recent satellite imagery and model outputs, ensuring increasing accuracy as the season progresses.
 
----
-
-## 🎯 Model Performance
+## 🎯 Model performance
 
 Our AI models deliver **high accuracy** for major row crops. Below are the typical **F1 score ranges** achieved under operational conditions:
 
@@ -61,15 +56,11 @@ Our AI models deliver **high accuracy** for major row crops. Below are the typic
 - **Cotton:** 0.60 – 0.70  
 - **Wheat:** 0.85 – 0.90  
 
----
-
-## 📅 Historical Layers
+## 📅 Historical layers
 
 Historical crop classification layers are available starting from **2019**. These datasets support model training, historical crop rotation analysis, and robust year-over-year comparisons—enabling more informed long-term planning.
 
----
-
-## 🔧 Flexible Delivery Options
+## 🔧 Flexible delivery options
 
 Our Crop Identification product is designed for seamless integration into your existing systems, with two delivery options via API:
 
@@ -79,9 +70,7 @@ Our Crop Identification product is designed for seamless integration into your e
 Both options are scalable, reliable, and built to fit directly into your data pipeline.  
 Explore full technical specifications in our [API Documentation](../library/FieldLevel_CropMask_API_v11092025.md/).
 
----
-
-## ❓ FAQ  
+## ❓ FAQ
 
 !!! tip "What crops are covered in EarthDaily’s Brazil crop identification product?"
 
@@ -103,8 +92,4 @@ Explore full technical specifications in our [API Documentation](../library/Fiel
 
     Key agricultural zones including Mato Grosso, Paraná, Goiás, Bahia, and others.
     
----
-
-
-
 --8<-- "snippets/contact-footer.md"

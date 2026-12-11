@@ -9,7 +9,7 @@ keywords:
   - Brazil
 ---
 
-## 🌾 In-Season Monitoring
+## 🌾 In-season monitoring
 
 Issuing a policy is just the beginning. Throughout the growing season, insurers face rising uncertainty – weather events, crop stress, and delayed sowing can all increase the risk of loss. Without timely insights, it’s easy to miss early warning signs.
 
@@ -19,12 +19,10 @@ The **In-Season Monitoring** module enables insurers to detect early signs of cr
 
 Insurance decision-makers can access portfolio dashboards to gain a clear view of risk distribution across their entire book of business.
 
-
-## 🔍 Stay Ahead of Risk with In-Season Monitoring
+## 🔍 Stay ahead of risk with in-season monitoring
 ![InSeason schema](../../assets/agro/portfolio/inseason-schema.jpg)
 
-
-### Register Policies and Access In-Season Monitoring Results via API
+### Register policies and access in-season monitoring results via API
 
 Simply gather a few key details and register policies via API:
 
@@ -40,9 +38,7 @@ Up-to-date In-Season Monitoring analytics are seamlessly available – giving yo
 
 *Reach out to your EarthDaily Agro [contact](https://earthdaily.com/contact) to set up an In-Season Monitoring workflow for your portfolio.*
 
----
-
-## 📊 In-Season Monitoring Analytics
+## 📊 In-season monitoring analytics
 
 A set of analytics is generated for each policy and field in your portfolio – tracking key crop development stages to quickly identify policies that may require attention:
 
@@ -55,13 +51,11 @@ A set of analytics is generated for each policy and field in your portfolio – 
 | **Relative Potential Score (vs History)** | Assesses if in-season performance is above or below historical trends for the same crop, identifying stress or underperformance. | [Learn more ](../library/In-season_Potential_Score.md) |
 | **Detected Harvest Date** | Identifies field harvest timing, marking end of insured period and status of claims. | [Learn more ](../library/)|
 
----
-
-## 🧭 Policies & Field-level Dashboard for Analysts
+## 🧭 Policies & field-level dashboard for analysts
 
 Up-to-date results are also available in a web-based dashboard for analysts, with detailed metrics at the policy and field level.
 
-### 📋 Policies Tab Summary
+### 📋 Policies tab summary
 
 ![InSeason policies](../../assets/agro/portfolio/inseason-policies.jpg)
 
@@ -79,8 +73,7 @@ Up-to-date results are also available in a web-based dashboard for analysts, wit
 | **In-Season Potential Score** | Color-coded score (Very Low to High) |
 | **Relative Potential Score** | Score vs historical (Much Worse to Much Better) |
 
-
-### 🌾 Fields Tab Summary
+### 🌾 Fields tab summary
 ![InSeason fields](../../assets/agro/portfolio/inseason-fields.jpg)
 
 | **Attribute** | **Description** |
@@ -101,21 +94,19 @@ Up-to-date results are also available in a web-based dashboard for analysts, wit
 
 Dive deeper into any field with intuitive map views and insights into the crop’s development cycle.
 
----
-
-## 📈 Portfolio Dashboard for Executives
+## 📈 Portfolio dashboard for executives
 Provides a real-time overview of crop development by key stages, enabling insurers to quickly assess portfolio risk and plan for claims.
 
 ![InSeason portfolio](../../assets/agro/portfolio/inseason-portfolio.jpg)
 
-### 🌱 Crop Establishment
+### 🌱 Crop establishment
 
 - **Emergence Detection**: % of portfolio with emergence success and acreage
 - **Emergence Delay**: % of policies with important or huge delays (early-season risks)
 - **ZARC Control**: % of portfolio sown outside legal window
 - **Planted Area Control**: % of portfolio with large declared vs detected difference
 
-### 🌾 Crop Development
+### 🌾 Crop development
 
 - **Potential Score**: Compares in-season crop performance to historical trends  
     - Value > 100 = above average  
@@ -123,14 +114,12 @@ Provides a real-time overview of crop development by key stages, enabling insure
 - **Highlight**: % of portfolio with low performance  
 - **Visualization**: Graph of distribution of performance across policies
 
-### ✅ Crop Validation
+### ✅ Crop validation
 
 - % of portfolio with unmatched satellite vs. declared crop ID
 
-### 🧾 Harvest Detection
+### 🧾 Harvest detection
 
 - % of portfolio with detected harvest and acreage – indicates end of insured period
-
-
 
 --8<-- "snippets/contact-footer.md"

@@ -10,7 +10,7 @@ keywords:
 ---
 <meta property="og:title" content="Discover EarthDaily's scalable crop classification solution for United States leveraging remote crops monitoring and AI. Real-time crop maps, and seamless API delivery for agriculture.">
 
-## 🌎 Available Across the United States
+## 🌎 Available across the United States
 
 The **EarthDaily Crop Identification** product is fully operational across the entire U.S., providing in-season crop classification at **national scale**. From the Corn Belt to the Mississippi Delta and the Great Plains, it delivers **timely, consistent, and high-resolution insights** into crop distribution—supporting critical decisions in one of the world’s largest agricultural producers.
 
@@ -25,9 +25,7 @@ Additional crops can be supported upon request or as part of our product roadmap
 
 </div>
 
----
-
-## 📤 In-Season Deliveries
+## 📤 In-season deliveries
 
 Crop classification layers are delivered **during the growing season**, with progressive updates that incorporate the latest satellite imagery and weather-adjusted model outputs.
 
@@ -38,9 +36,7 @@ Crop classification layers are delivered **during the growing season**, with pro
 
 Additional delivery dates can be added upon request. This cadence enables organizations to track acreage distribution and refine supply outlooks as the season advances.
 
----
-
-## 🎯 Model Performance
+## 🎯 Model performance
 
 Our AI models deliver **high accuracy for major U.S. row crops**. Below are the typical **F1 score ranges** achieved under operational conditions:
 
@@ -50,15 +46,11 @@ Our AI models deliver **high accuracy for major U.S. row crops**. Below are the 
 - **Spring Wheat:** 0.75 – 0.80  
 - **Cotton:** 0.70 – 0.75  
 
----
-
-## 🗺️ Historical Layers
+## 🗺️ Historical layers
 
 To support long-term analysis, we provide **historical crop classification layers starting from 2008** using public USDA datasets. All layers are referenced in one place for convenience, enabling seamless analysis of historical trends, crop rotations, and year-over-year changes — without the need to manage multiple data sources.  
 
----
-
-## 🔧 Flexible Delivery Options
+## 🔧 Flexible delivery options
 
 The product is designed for seamless integration into your workflows, with two API-based delivery mechanisms:
 
@@ -68,8 +60,6 @@ The product is designed for seamless integration into your workflows, with two A
 Both options are **scalable, reliable, and built to fit directly into your data pipeline**.  
 
 Explore full technical specifications in our [API Documentation](../library/FieldLevel_CropMask_API_v11092025.md/).
-
----
 
 ## ❓ FAQ
 
@@ -97,8 +87,4 @@ Explore full technical specifications in our [API Documentation](../library/Fiel
 
     You can request access to selected states as needed.
 
----
-
-
 --8<-- "snippets/contact-footer.md"
-

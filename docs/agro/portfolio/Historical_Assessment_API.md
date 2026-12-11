@@ -25,9 +25,7 @@ It is designed for:
 * Risk analysts
 * Insurance platform integrators
 
----
-
-## 🌾 Analytics Glossary and Definition
+## 🌾 Analytics glossary and definition
 
 The table below describes the analytics used in the Historical Assessment API
 
@@ -38,8 +36,7 @@ The table below describes the analytics used in the Historical Assessment API
 | **Crop Failure** |  It indicates whether or not the year considered had a normal season or not (NDVI high enough indicating the crop did grow normally or not). |
 | **First-Year Cropping** | Based on planting patterns over 5 years, helps the user understand if the insured grower has already had some successful crops on the past years on a given field|
 
----
-## 🔗 Historical Assessment Endpoints Summary
+## 🔗 Historical assessment endpoints summary
 
 *N.B. : This section summarizes the three main endpoints needed to use the Historical Assessment API. Details on the input/output and the various business rules will be found at the **Historical Assessment documentation** section*
 
@@ -49,7 +46,7 @@ Method | Route | Description | Request |
 |POST      | /fintech/v1/historical-assessment/{policyId}   | Perform a historical assessment on a policy / proposal that has already been created.  |endpoint URL with policy ID| 
 |GET       |  /fintech/v1/historical-assessment/result/{executionId} | Retrieves the results ot he historical assessment query (once computed)| endpoint URL with historical assessment workflow ID
 
-## 🚀 Historical Assessment Documentation
+## 🚀 Historical assessment documentation
 
 ### 🔐 Authentication
 
@@ -61,7 +58,7 @@ All endpoints require secure access via **Identity Server API**, which manages:
 
 <swagger-ui src="https://api.geosys-na.net/fintech/v1/swagger/v1.0/swagger.json"/>
 
-### 1. Submit a New Proposal
+### 1. Submit a new proposal
 **POST** `/historical-assessment/plots`
 
 Use when declaring a new proposal for the first time. Includes grower details, proposal ID, and field list.
@@ -94,7 +91,6 @@ Use when declaring a new proposal for the first time. Includes grower details, p
 }
 ;
 ```
-
 
 * **user**: Object containing user information
   * **login**: User's login.
@@ -129,7 +125,7 @@ An `executionId` to track progress of the workflow computing the historical asse
 
 N.B. : if performed on an already existing policy or proposal, this endpoint will return an error, suggesting the user to query the historical assessment through the following endpoint instead.
 
-### 2. Submit an Existing Proposal
+### 2. Submit an existing proposal
 
 **POST** `/historical-assessment/{policyId}`
 
@@ -153,7 +149,7 @@ An `executionId` to track progress of the workflow computing the historical asse
 
 _N.B. : if performed on an already existing policy or proposal, this endpoint will return an error, suggesting the user to query the historical assessment through the following endpoint instead._
 
-### 3. Retrieve Results
+### 3. Retrieve results
 
 **GET** `/historical-assessment/result/{executionId}`
 
@@ -308,13 +304,8 @@ Response body example
         - **cropFailure**: boolean indicating if there was a crop failure that year.
         - **plantedStatus**: boolean showing if planting occurred that year.
 
-
-## 📚 Developer Resources
+## 📚 Developer resources
 
 - [Swagger UI – Production](https://api.geosys-na.net/fintech/v1/swagger/index.html)
-
----
-
-
 
 --8<-- "snippets/contact-footer.md"

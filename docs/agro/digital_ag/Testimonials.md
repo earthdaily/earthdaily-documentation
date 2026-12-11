@@ -11,7 +11,7 @@ keywords:
 #status: new
 ---
 
-## 👥 Let Our Customers Speak for Themselves
+## 👥 Let our customers speak for themselves
 
 ### SOYL
 
@@ -24,8 +24,5 @@ Poor weather can be a major challenge for satellite monitoring of crop growth. C
 The radar imagery designed by EarthDaily Analytics improved monitoring of SOYL's fields during periods of poor visibility. The radar model successfully passed a three-season test period with the company’s quality approval before full implementation.
 
 To build on this success, SOYL also began utilizing **NDVI**, **CVI**, and automated **LAI** analytics from EarthDaily Agro to produce variable-rate maps based on scientifically adjusted models. To ensure quality, SOYL provides ground truth measurements each year to calibrate their model and adapt it to each season.
-
----
-
 
 --8<-- "snippets/contact-footer.md"

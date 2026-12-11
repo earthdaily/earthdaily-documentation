@@ -1,21 +1,27 @@
 document.addEventListener('DOMContentLoaded', function() {
+  // Maximum number of homepage spotlight cards shown at once. If there are
+  // more cards than this, the last visible slot rotates through the extras.
+  const MAX_VISIBLE = 4;
+
   const features = document.querySelectorAll('.mdx-spotlight__feature');
+  if (features.length <= MAX_VISIBLE) {
+    return;
+  }
+
+  const lastSlot = MAX_VISIBLE - 1;
   let currentIndex = 0;
-  
-  // Show first 3, hide rest
+
+  // Show the first MAX_VISIBLE cards, hide the rest
   features.forEach((feature, index) => {
-    if (index >= 3) {
+    if (index >= MAX_VISIBLE) {
       feature.setAttribute('hidden', '');
     }
   });
-  
-  // Rotate every 5 seconds
+
+  // Rotate the last visible slot every 5 seconds
   setInterval(() => {
-    // Hide current last feature
-    features[currentIndex + 2].setAttribute('hidden', '');
-    
-    // Show next feature
-    currentIndex = (currentIndex + 1) % (features.length - 2);
-    features[currentIndex + 2].removeAttribute('hidden');
+    features[currentIndex + lastSlot].setAttribute('hidden', '');
+    currentIndex = (currentIndex + 1) % (features.length - lastSlot);
+    features[currentIndex + lastSlot].removeAttribute('hidden');
   }, 5000);
 });

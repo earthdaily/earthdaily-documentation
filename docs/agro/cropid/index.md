@@ -13,7 +13,7 @@ keywords:
 ---
 <meta property="og:title" content="Discover EarthDaily's scalable crop identification solution using satellite imagery and AI. Real-time crop maps, field-level insights, and seamless API delivery for agriculture.">
 
-## 🗺️ Get Real-time Crop Classification at Scale
+## 🗺️ Get real-time crop classification at scale
 
 Traditionally, accurate and timely crop mapping has come at a high cost. Field surveys, farmer reports, and manual sampling methods provide precise data—but they are time-consuming, expensive to scale, and often lag behind the pace of market or agro-climatic events. By the time insights reach decision-makers, key opportunities may already be missed—or decisions are made without a full picture of what’s happening in the field. Today, that model is changing.
 
@@ -30,9 +30,7 @@ Whether you are forecasting crop supply, managing agricultural risk, or optimizi
 
 ![US 2025](../../assets/agro/crop-identification/us-midjuly-2025.png) 
 
----
-
-## 👥 Target Audience  
+## 👥 Target audience
 EarthDaily has designed this product for organizations that need timely, accurate, and scalable agricultural intelligence—and have the technical capacity to integrate data via APIs:
 
 - **AgTech Companies & Platforms**  
@@ -50,9 +48,7 @@ Accurately assess crop exposure, monitor planting declarations, and model risk w
 - **Governments & Policy Institutions**  
 Support national food security assessments, subsidy programs, and environmental monitoring efforts.
 
----
-
-## 🌎 Geographic Coverage and Crops
+## 🌎 Geographic coverage and crops
 
 Crop Identification is currently available for the **United States** and **Brazil**, covering key agricultural regions and focusing on the main row crops grown in each country.  
 
@@ -65,12 +61,11 @@ Coverage includes crops such as:
 * **France:** Winter wheat, Barley, Oil Seed Rape, Corn, Sunflower and Sugarbeet
 * **Germany:** Winter wheat, Barley, Oil Seed Rape, Corn and Sugarbeet
 * **UK:** Winter wheat, Barley, and Oil Seed Rape
+* **Canada:** Corn, Hay/pasture, and Soybean (Rapeseed/Canola, Spring Wheat, Spring Barley in the future)
 
 Additional countries and crops can be supported upon request or as part of our product roadmap. [Contact us](https://earthdaily.com/contact) to learn more.
 
----
-
-## 🔧 Flexible Delivery to Fit Your Workflow
+## 🔧 Flexible delivery to fit your workflow
 
 Crop Identification is designed for seamless integration into your operations, offering two delivery mechanisms to match your needs:
 
@@ -84,9 +79,7 @@ No matter your architecture or scale, our flexible delivery options make it easy
 
 Explore further details in our [API Documentation](https://docs.earthdaily.com/agro/library/FieldLevel_CropMask_API_v11092025/).
 
----
-
-## ❓ FAQ  
+## ❓ FAQ
 !!! tip "What is satellite crop identification?"
 
     We use optical and SAR satellite data to detect which crop is growing on every plot of land.
@@ -101,8 +94,4 @@ Explore further details in our [API Documentation](https://docs.earthdaily.com/a
 
     Yes, we deliver crop classification data 6 to 12 months before local agencies.
     
----
-
-
-
 --8<-- "snippets/contact-footer.md"

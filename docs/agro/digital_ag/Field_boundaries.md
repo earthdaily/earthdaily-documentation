@@ -12,7 +12,7 @@ keywords:
 #status: new
 ---
 
-## 📚 Establish Boundaries and Crop History for Your Fields
+## 📚 Establish boundaries and crop history for your fields
 
 We make it easy for you to onboard your operation by creating Grower, Farm, and Field entities using multiple means – automated field creation, using a field boundary selection layer (in some regions), or uploading your existing field boundaries into our tools. Then, we start the computation of analytics immediately.
 
@@ -24,13 +24,11 @@ You can update your farm and field entities anytime! With different cropping cyc
 
 Learn more about **Automated Field Boundaries** [here](https://docs.earthdaily.com/agro/library/Automatic_Field_Borders/).
 
----
-
-## 🌾 Crop Identification & Rotation Intelligence
+## 🌾 Crop identification & rotation intelligence
 
 To help quickly understand a farm's context, the Digital Ag Solution can automatically retrieve crop rotation history using our Crop Identification layers. During the active growing season, it can also confirm the planted crop, providing clarity on current cropping patterns and supporting a clearer understanding of territory-wide dynamics.
 
-### Crop Identification Availability
+### Crop identification availability
 
 Crop Identification is currently available in the following countries:
 
@@ -42,7 +40,5 @@ Crop Identification is currently available in the following countries:
 More details are available [here](https://docs.earthdaily.com/agro/cropid/crop_identification_OverviewPage_v11092025/).
 
 Additional countries and crops could be supported upon request or as part of our product roadmap.
-
----
 
 --8<-- "snippets/contact-footer.md"

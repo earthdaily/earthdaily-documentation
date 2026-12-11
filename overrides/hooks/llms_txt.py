@@ -21,6 +21,10 @@ except ImportError:
 # -----------------------------------------------------------------------------
 
 INCLUDE_FOLDERS = [
+    "agro/crop-signals",
+    "agro/production-intelligence",
+    "agro/event-loss-intelligence",
+    "agro/agronomy-intelligence",
     "agro/library",
     "agro/digital_ag",
     "agro/cropid",

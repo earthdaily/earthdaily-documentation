@@ -146,7 +146,7 @@ In the **GeoJSON Viewer**, paste GeoJSON into the editor, or drag and drop a fil
 Your area of interest must:
 
 - Sit entirely inside the subscription area. If it doesn't, you'll see "AOI must be within the Subscription Area" and the area isn't applied.
-- Be at least 25 km², with every side longer than 5 km
+- Be at least 100 km², with every side longer than 10 km
 - Lie between latitudes 85°S and 85°N, and not cross the antimeridian (180° longitude)
 - Be a single shape without holes, with no more than 1,000 points
 
@@ -229,7 +229,7 @@ See [API Authentication](../getting-started/authentication.md) for how to use yo
 
 | Limit | Value |
 |-------|-------|
-| Pull order area of interest | Inside the subscription area, at least 25 km², every side over 5 km, no holes, up to 1,000 points |
+| Pull order area of interest | Inside the subscription area, at least 100 km², every side over 10 km, no holes, up to 1,000 points |
 | Scenes per order | 200 |
 | Scenes per date selectable at once | 200 |
 | Scenes per day downloadable in Subscription Manager | 20 (use the API for more) |

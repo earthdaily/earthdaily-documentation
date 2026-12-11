@@ -28,7 +28,7 @@ For more see: [Authentication](authentication.md)
 
 ### EarthDaily Python Client
 
-The fastest way to get up and running is to use EarthDaily's [Python SDK](https://github.com/earthdaily/earthdaily-python-client).
+The fastest way to get up and running is to use the [EarthDaily Python Client](../python-client/index.md).
 
 First, build a new Virtual Environment and install [`earthdaily`](https://pypi.org/project/earthdaily/):
 

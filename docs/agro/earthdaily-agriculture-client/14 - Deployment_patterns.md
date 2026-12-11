@@ -147,6 +147,7 @@ jobs:
       PROD_API_CLIENT_SECRET: ${{ secrets.PROD_API_CLIENT_SECRET }}
       PROD_API_USERNAME:      ${{ secrets.PROD_API_USERNAME }}
       PROD_API_PASSWORD:      ${{ secrets.PROD_API_PASSWORD }}
+      PROD_EDS_API_TOKEN:     ${{ secrets.PROD_EDS_API_TOKEN }}  # optional
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -200,8 +201,9 @@ Each step below has a clear "done" signal so you can hand off to someone else mi
    - `PROD_API_CLIENT_SECRET`
    - `PROD_API_USERNAME`
    - `PROD_API_PASSWORD`
+   - `PROD_EDS_API_TOKEN` (optional, recommended: the EarthDaily API token, used on prod wherever the API accepts it)
 
-   Add `PREPROD_*` mirrors only if your project flips between environments. **Done when:** all four names appear in the Secrets list.
+   Add `PREPROD_*` mirrors only if your project flips between environments. **Done when:** the four `PROD_API_*` names (and `PROD_EDS_API_TOKEN` if you use it) appear in the Secrets list.
 
 2. **Smoke-test via `workflow_dispatch`.** From the Actions tab, find the workflow, click **Run workflow**, set `limit=5`, and watch it. **Done when:** the run goes green, the artifact tab shows `<project>-<run-id>` with `results/*.csv` and `logs/`, and the log ends with a `REPORT_PATH=…` line.
 
@@ -230,7 +232,7 @@ Two tiers — keep them named consistently across your projects:
 
 | Tier  | Secrets                                                                                                                |
 | ----- | ---------------------------------------------------------------------------------------------------------------------- |
-| API   | `PROD_API_CLIENT_ID`, `PROD_API_CLIENT_SECRET`, `PROD_API_USERNAME`, `PROD_API_PASSWORD` (`PREPROD_*` mirrors if needed) |
+| API   | `PROD_API_CLIENT_ID`, `PROD_API_CLIENT_SECRET`, `PROD_API_USERNAME`, `PROD_API_PASSWORD` (`PREPROD_*` mirrors if needed), optional `PROD_EDS_API_TOKEN` |
 | S3    | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET` (no `s3://`), `S3_PREFIX` (project-scoped)        |
 
 Move to OIDC (`aws-actions/configure-aws-credentials@v4` with `role-to-assume`) once key rotation becomes a compliance question or you're operationalizing more than ~3 extractions.
@@ -313,7 +315,7 @@ job definition:
 ```bash
 IMG=my-project-headless:2.6.1
 RUN=s3://my-bucket/runs/run_$(date -u +%Y%m%d)
-CREDS="-e PROD_API_CLIENT_ID -e PROD_API_CLIENT_SECRET -e PROD_API_USERNAME -e PROD_API_PASSWORD -e AWS_DEFAULT_REGION"
+CREDS="-e PROD_API_CLIENT_ID -e PROD_API_CLIENT_SECRET -e PROD_API_USERNAME -e PROD_API_PASSWORD -e PROD_EDS_API_TOKEN -e AWS_DEFAULT_REGION"
 
 # 1. fan-out, sized for weather (~89 entities/min per container) and 15-minute containers.
 #    Weather reads its window per entity: fields.parquet carries id, geometry,
@@ -547,9 +549,9 @@ resource "aws_cloudwatch_log_group" "task" {
 }
 
 # --- Secrets (populate values out-of-band — keeps them out of state) -----
-# After `terraform apply`, push the four API credentials in one shot:
+# After `terraform apply`, push the API credentials (and the EarthDaily token) in one shot:
 #   aws secretsmanager put-secret-value --secret-id earthdaily-agriculture/<project>/api \
-#     --secret-string '{"client_id":"...","client_secret":"...","username":"...","password":"..."}'
+#     --secret-string '{"client_id":"...","client_secret":"...","username":"...","password":"...","eds_api_token":"..."}'
 resource "aws_secretsmanager_secret" "api" {
   name = "earthdaily-agriculture/${var.project_name}/api"
 }
@@ -638,6 +640,9 @@ resource "aws_ecs_task_definition" "this" {
       { name = "PROD_API_CLIENT_SECRET", valueFrom = "${aws_secretsmanager_secret.api.arn}:client_secret::" },
       { name = "PROD_API_USERNAME",      valueFrom = "${aws_secretsmanager_secret.api.arn}:username::" },
       { name = "PROD_API_PASSWORD",      valueFrom = "${aws_secretsmanager_secret.api.arn}:password::" },
+      # Optional, recommended: the EarthDaily API token, used on prod wherever the API accepts it.
+      # ECS refuses to start the task if the secret has no eds_api_token key: drop this line then.
+      { name = "PROD_EDS_API_TOKEN",     valueFrom = "${aws_secretsmanager_secret.api.arn}:eds_api_token::" },
     ]
     logConfiguration = {
       logDriver = "awslogs"
@@ -750,7 +755,7 @@ terraform apply \
 # 3. Populate the API secret (out-of-band — keeps creds out of TF state)
 aws secretsmanager put-secret-value \
   --secret-id "earthdaily-agriculture/<project>/api" \
-  --secret-string '{"client_id":"...","client_secret":"...","username":"...","password":"..."}'
+  --secret-string '{"client_id":"...","client_secret":"...","username":"...","password":"...","eds_api_token":"..."}'
 
 # 4. Smoke-test manually before flipping the schedule
 eval "$(terraform output -raw manual_run_command)"

@@ -614,7 +614,7 @@ plugins:
         python:
           paths: []
           options:
-            show_source: true
+            show_source: false
             show_root_heading: true
             show_root_full_path: false
             heading_level: 2
@@ -668,25 +668,10 @@ hooks:
 # +--------------------------------------------------------------------------------------------------------+
 nav:
   - Home: index.md
-  - Data: 
-    - data/edc-product-introduction.md
-    - data/edc-product-specification.md
-    - Collections:
-      - data/collections/index.md
-      - Imagery:
-        - Sentinel-2: data/collections/sentinel-2.md
-        - Landsat: data/collections/landsat.md
-        - Sentinel-1: data/collections/sentinel-1.md
-        - Venus: data/collections/venus.md
-        - EarthDaily Constellation Preview: data/collections/edc-preview.md
-      - Masks:
-        - EDA Cloud Masks: data/collections/cloudmasks.md
-        - Cropland Data Layer US: data/collections/cropland-data-layer.md
-      - Mosaics & Composites:
-        - AI Ready Mosaics: data/collections/ai-ready-mosaics.md
-      - Foundational Analytics:
-        - Biomass, Tree Height & Cover: data/collections/biomass.md
-        - Forest Mask: data/collections/forest-mask.md
+  - EDC Data:
+    - data/index.md
+    - Product Introduction: data/edc-product-introduction.md
+    - Product Specification: data/edc-product-specification.md
 
   - EarthOne: 
     - platform/index.md
@@ -695,6 +680,7 @@ nav:
       - Getting Started:
         - platform/earthplatform/getting-started/index.md
         - Welcome: platform/earthplatform/getting-started/welcome.md
+        - Setting your Password: platform/earthplatform/getting-started/setting-password.md
         - API Authentication: platform/earthplatform/getting-started/authentication.md
         - Quick Start: platform/earthplatform/getting-started/quickstart.md
       - User Interfaces:
@@ -703,6 +689,7 @@ nav:
         - EarthPlatform: platform/earthplatform/uis/earthplatform.md
         - EarthMosaics Ordering UI: platform/earthplatform/uis/earthmosaics.md
         - Subscription Manager: platform/earthplatform/uis/subscription-manager.md
+      - S3 Push Delivery: platform/earthplatform/s3-push-delivery.md
       - API Guide:
         - platform/earthplatform/api/index.md
         - STAC Specification: platform/earthplatform/api/api-design/stac.md
@@ -713,8 +700,15 @@ nav:
         - Python Examples: platform/earthplatform/api/api-usage/python.md
         - EDA STAC Extension: platform/earthplatform/api/extensions/eda-extension.md
         - EDA Data Coverage Extension: platform/earthplatform/api/extensions/eda-data-coverage.md
+      - EarthDaily Client:
+        - platform/earthplatform/python-client/index.md
+        - Configuration: platform/earthplatform/python-client/configuration.md
+        - Search and Items: platform/earthplatform/python-client/platform.md
+        - Bulk Jobs: platform/earthplatform/python-client/bulk-jobs.md
+        - Collection Helpers: platform/earthplatform/python-client/collection-helpers.md
+        - Ordering: platform/earthplatform/python-client/ordering.md
+        - Datacube: platform/earthplatform/python-client/datacube.md
       - Example Notebooks: platform/earthplatform/examples.md
-      - Developer Resources: https://earthdaily.github.io/earthdaily-python-client/main/
     - EarthOne:
       - platform/earthone/index.md
       - Getting Started:
@@ -734,43 +728,40 @@ nav:
   - Agriculture: 
     - agro/index.md
     - PRODUCTS:
-      - Territory Insights:
-        - agro/territory_insights/index.md
-      - Crop Intelligence:
-        - agro/commodities_intelligence/index.md
+      - Crop Signals:
+        - agro/crop-signals/index.md
+        - Crop identification:
+          - agro/cropid/index.md
+          - US: agro/cropid/crop_identification_US_v11092025.md
+          - Canada: agro/cropid/crop_identification_Canada.md
+          - Brazil: agro/cropid/crop_identification_Brazil_v11092025.md
+          - Western Europe: agro/cropid/crop_identification_France_Germany_v11092025.md
+          - Try samples: https://samples.cropid.earthdaily.com/
+        - Crop layer access: agro/cropid/CropMask_Access_through_EDS_v11092025.md
+        - Field boundaries: agro/digital_ag/Field_boundaries.md
+        - Field maps and time series: agro/digital_ag/Field_level_ts_map_weather.md
+      - Production Intelligence:
+        - agro/production-intelligence/index.md
         - Delivery method:
           - Webapp & API: agro/commodities_intelligence/delivery_method_web.md
           - Videos & Reports: agro/commodities_intelligence/delivery_method_reports_videos.md
         - Yield: agro/commodities_intelligence/yield.md
         - Regional Monitoring Data Catalog: agro/commodities_intelligence/regional_monitoring_data_catalogue.md
+        - Field and territory benchmark: agro/digital_ag/Field_benchmark.md
         - Case studies: agro/commodities_intelligence/case_studies.md
-      - Digital Ag:
-        - agro/digital_ag/index.md
-        - Field Boundaries: agro/digital_ag/Field_boundaries.md
-        - Field level maps and time series: agro/digital_ag/Field_level_ts_map_weather.md
+      - Event & Loss Intelligence:
+        - agro/event-loss-intelligence/index.md
+        - In-season risk monitoring: agro/portfolio/In-Season Monitoring.md
+        - Environmental compliance: agro/portfolio/Compliance Check.md
+        - Historical assessment: agro/portfolio/Historical_Assessment_API.md
+        - Smart underwriting: agro/portfolio/Smart underwriting.md
+        - Parametric insurance API: agro/parametric/Swagger.md
+      - Agronomy Intelligence:
+        - agro/agronomy-intelligence/index.md
+        - Territory insights: agro/territory_insights/index.md
         - Crop events: agro/digital_ag/Crop_events_CD.md
-        - Benchmark: agro/digital_ag/Field_benchmark.md
         - Decision support workflows: agro/digital_ag/DS_workflow_tools.md
         - Testimonials: agro/digital_ag/Testimonials.md
-      - Portfolio Management:
-        - agro/portfolio/index.md
-        - Smart underwriting: agro/portfolio/Smart underwriting.md
-        - Historical Assessment: agro/portfolio/Historical_Assessment_API.md
-        - Environmental Compliance: agro/portfolio/Compliance Check.md
-        - In-Season Monitoring: agro/portfolio/In-Season Monitoring.md
-        - Integration: agro/portfolio/Integration.md
-      - Crop identification:
-        - agro/cropid/index.md
-        - US: agro/cropid/crop_identification_US_v11092025.md
-        - Canada: agro/cropid/crop_identification_Canada.md
-        - Brazil: agro/cropid/crop_identification_Brazil_v11092025.md
-        - Western Europe: agro/cropid/crop_identification_France_Germany_v11092025.md
-        - Try samples: https://samples.cropid.earthdaily.com/
-        - Crop Layer Access: agro/cropid/CropMask_Access_through_EDS_v11092025.md
-        - Geometry Crop Id API: agro/library/FieldLevel_CropMask_API_v11092025/
-      - Parametric insurance:
-        - agro/parametric/index.md
-        - User guide: agro/parametric/Swagger.md
     - USER GUIDES:
       - EarthDaily App:
         - User guide: agro/app/en-us/00. Geosys App User Guide.md
@@ -808,7 +799,15 @@ nav:
           - Cloud storage: agro/earthdaily-agriculture-client/13 - Cloud_storage_principles_and_usage.md
           - Deployment patterns: agro/earthdaily-agriculture-client/14 - Deployment_patterns.md
           - AI enablement: agro/earthdaily-agriculture-client/12 - AI enablement.md
-        - API reference: agro/earthdaily-agriculture-client/15 - API_reference.md
+        - API reference:
+          - Overview: agro/earthdaily-agriculture-client/15 - API_reference.md
+          - Orchestration: agro/earthdaily-agriculture-client/15a - API_reference_orchestration.md
+          - Foundational extractors: agro/earthdaily-agriculture-client/15b - API_reference_foundational.md
+          - Benchmark and warning: agro/earthdaily-agriculture-client/15c - API_reference_benchmark_warning.md
+          - Crop development and stressors: agro/earthdaily-agriculture-client/15d - API_reference_crop_development.md
+          - Sustainability and risk: agro/earthdaily-agriculture-client/15e - API_reference_sustainability_risk.md
+          - Regional: agro/earthdaily-agriculture-client/15f - API_reference_regional.md
+          - Entity and user management: agro/earthdaily-agriculture-client/15g - API_reference_entity_user_management.md
     - ANALYTIC CATALOG:
       - API Reference: agro/library/Api_reference.md
       - Foundational Analytics:

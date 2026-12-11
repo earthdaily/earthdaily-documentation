@@ -14,6 +14,7 @@ keywords:
 
 To get up and running with the Earth Data Store and EarthPlatform, follow the guides below:
 
-- [Welcome](welcome.md) — Your welcome email and first login
+- [Welcome](welcome.md) — Your welcome email
+- [Setting your Password](setting-password.md) — How to set or reset your password
 - [API Authentication](authentication.md) — How to obtain and use API credentials
 - [Quick Start](quickstart.md) — Access EarthDaily data via REST, PySTAC, or the Python client

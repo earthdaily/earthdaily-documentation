@@ -1,6 +1,6 @@
 ---
 title: Frequently Asked Questions
-description: This page contains a set of self serve ressources to quickly solve most common challenges faced with our product.
+description: This page contains a set of self serve resources to quickly solve most common challenges faced with our product.
 keywords:
   - FAQ
   - authentication
@@ -19,7 +19,13 @@ keywords:
     ??? question "How do I authenticate?"
         :octicons-tag-16: `authentication` `api`
         
-        Use EDAuthenticator...
+        For EarthPlatform, consult the user guide [here](/docs/platform/earthplatform/getting-started/welcome/). 
+        For API access, consult the user guide [here](/docs/platform/earthone/getting-started/access).
+
+    ??? question "What if I can't login?"
+        :octicons-tag-16: `authentication` `api`
+        
+        This [guide](docs/platform/earthplatform/getting-started/setting-password.md) will direct you to the set/reset password procedure.
 
 === "Data Extraction"
     <a id="extraction"></a>

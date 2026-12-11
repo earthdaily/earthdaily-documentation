@@ -134,6 +134,23 @@ Resolution precedence: **workflow.yml `settings.export_format` > `EDAGRO_EXPORT_
 > default `csv`**; or set `ext.export_format = "parquet"` directly. Error files always stay CSV.
 See **[Cloud storage](13 - Cloud_storage_principles_and_usage.md)**.
 
+**Numbers that arrive as text.** Some API responses carry the string `"NaN"` in numeric
+fields, which Parquet rejects (`ArrowInvalid`) where CSV would not notice. Before every
+Parquet write, the package converts columns that mix real numbers with text, so exports do
+not fail. A column holding only numeric-looking text (`Field_No = "0799"`) keeps its text,
+and CSV output is not touched. To convert columns yourself, for example before your own
+Parquet write, use `coerce_numeric_columns`:
+
+```python
+from earthdaily.agriculture.core.api_utils import coerce_numeric_columns
+
+df = coerce_numeric_columns(df, columns=["raw_value", "smoothed_value"])  # exactly these
+df = coerce_numeric_columns(df)  # object/string columns mostly made of numbers or "NaN"/"null"/""
+```
+
+Without `columns`, identifier and date columns (`id`, `*_id`, `date*`, `*_date`, `*_utc`) and
+all-boolean ones are never converted.
+
 ### 4c. Manifest sidecar — `export_manifest`
 
 Set `export_manifest = True` to also write a `<prefix>_manifest_<ts>.json` next to a successful

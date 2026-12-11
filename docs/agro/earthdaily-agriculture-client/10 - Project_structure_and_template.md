@@ -299,9 +299,12 @@ init()
 
 `init()`:
 
-1. Walks up from the notebook's location to find the project root (the folder containing `pyproject.toml` or `.env`).
-2. Sets `cwd` to that root so relative paths work correctly.
-3. Loads `.env` so credentials are available to `WorkflowManager`.
+1. Resolves the project root: `project_root` when given, otherwise the nearest folder holding a `pyproject.toml` above the working directory, otherwise the working directory itself. A source checkout of the package counts only when the working directory is inside it, so a generated project never runs in the package's checkout.
+2. Adds `<root>/src` to `sys.path` when that folder exists (a source checkout).
+3. Sets `cwd` to that root so relative paths work correctly.
+4. Loads the first `.env` it finds, `<root>/.env` (generated projects) before `<root>/src/.env` (a source checkout), so credentials are available to `WorkflowManager`.
+
+The project template's notebook passes the folder explicitly, `init(project_root=PROJECT_ROOT)`, and gives `WorkflowManager` the same `project_root=`. Do the same in a hand-built project.
 
 ---
 
@@ -323,6 +326,7 @@ If you don't want to use the cookiecutter template (Path A in [`01 - Quick_Start
    PROD_API_CLIENT_SECRET=<your_client_secret>
    PROD_API_USERNAME=<your_username>
    PROD_API_PASSWORD=<your_password>
+   PROD_EDS_API_TOKEN=<your_earthdaily_api_token>
    EOF
    ```
 

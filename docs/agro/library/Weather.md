@@ -13,8 +13,6 @@ keywords:
 #status: new
 ---
 
-<!-- md:flag swagger API | https://weatherflow.aws.geosys.com/docs -->
-
 #  Weather
 
 ## 📖 Overview
@@ -53,8 +51,6 @@ Historical weather comes from the ERA5 reanalysis (1) and from archived forecast
 
 ## ⚙️API
 
-The full API reference is available at [weatherflow.aws.geosys.com/docs](https://weatherflow.aws.geosys.com/docs).
-
 | **Endpoint** | **Description** |
 |--------------|-----------------|
 | `GET /models` | Lists every model, with the datasets and aggregations it serves. |
@@ -62,35 +58,69 @@ The full API reference is available at [weatherflow.aws.geosys.com/docs](https:/
 | `GET /models/{model}/historical` | Past weather at one location. |
 | `GET /models/{model}/forecast` | Forecast at one location, from the latest model run. |
 
-- **Base URL:** `https://weatherflow.aws.geosys.com/prod`
-- **Authentication:** API key passed in the `X-API-Key` header on every request.
+- **Base URL:** `https://api.earthdaily.com/weatherflow`, the EarthDaily API.
+- **Authentication:** an EarthDaily access token in the `Authorization: Bearer <access_token>` header on every request, as described below.
+- **Direct access:** if you already call WeatherFlow with an API key, it still works for now: call `https://weatherflow.aws.geosys.com/prod` with your key in the `X-API-Key` header. Its API reference is at [weatherflow.aws.geosys.com/docs](https://weatherflow.aws.geosys.com/docs).
+
+### Getting an access token
+
+1. Create an API token in [console.earthdaily.com](https://console.earthdaily.com) (account → API tokens), as described in [API Authentication](../../platform/earthplatform/getting-started/authentication.md). It is shown only once: keep it somewhere safe.
+2. Exchange it for an access token, valid 24 hours (`expires_in`, in seconds). Exchange it again when the access token expires:
+    ```bash
+    curl -s https://api.earthdaily.com/account_management/v1/authentication/api_tokens/exchange \
+      -d grant_type=client_credentials \
+      -d client_id=EARTHDAILY_API_TOKEN \
+      -d client_secret=<your API token>
+    ```
+3. Send the `access_token` of the answer on every request, in the `Authorization: Bearer <access_token>` header.
 
 ### Example request
 
 Daily ERA5 history for a field in Ames, Iowa, for the first week of June 2025:
 
 ```bash
-curl -H "X-API-Key: <your key>" "https://weatherflow.aws.geosys.com/prod/models/era5/historical?latitude=42.03&longitude=-93.63&start=2025-06-01&end=2025-06-07"
+curl -H "Authorization: Bearer <access_token>" "https://api.earthdaily.com/weatherflow/models/era5/historical?latitude=42.03&longitude=-93.63&start=2025-06-01&end=2025-06-07"
 ```
 
+With direct access, send the same path to `https://weatherflow.aws.geosys.com/prod` with `-H "X-API-Key: <your key>"`.
+
 ```python
+import os
+import time
+
 import requests
 
-r = requests.get(
-    "https://weatherflow.aws.geosys.com/prod/models/era5/historical",
-    headers={"X-API-Key": "<your key>"},
-    params={
-        "latitude": 42.03,
-        "longitude": -93.63,
-        "start": "2025-06-01",
-        "end": "2025-06-07",
+EXCHANGE_URL = "https://api.earthdaily.com/account_management/v1/authentication/api_tokens/exchange"
+URL = "https://api.earthdaily.com/weatherflow/models/era5/historical"
+PARAMS = {
+    "latitude": 42.03,
+    "longitude": -93.63,
+    "start": "2025-06-01",
+    "end": "2025-06-07",
+}
+
+grant = requests.post(
+    EXCHANGE_URL,
+    data={
+        "grant_type": "client_credentials",
+        "client_id": "EARTHDAILY_API_TOKEN",
+        "client_secret": os.environ["EDS_SECRET"],  # your API token
     },
+    timeout=30,
 )
-if r.status_code == 204:
-    rows = []  # no row in the range, for example era5 days not yet published
-else:
-    r.raise_for_status()
-    rows = r.json()
+grant.raise_for_status()
+# Valid 24 hours: reuse it for every request until then.
+HEADERS = {"Authorization": f"Bearer {grant.json()['access_token']}"}
+
+for _ in range(5):
+    r = requests.get(URL, headers=HEADERS, params=PARAMS, timeout=60)
+    if r.status_code != 202:
+        break
+    time.sleep(r.json()["retry_after"])  # being prepared: call again, unchanged
+r.raise_for_status()
+if r.status_code == 202:
+    raise TimeoutError("Still being prepared: call again later")
+rows = [] if r.status_code == 204 else r.json()  # 204: no row in the range
 ```
 
 Response (first row):
@@ -248,22 +278,32 @@ Soil water columns `swvl1` to `swvl4` are expressed as volumetric soil water (1)
 
 ### Errors
 
+Answers from WeatherFlow:
+
 | **Status** | **Meaning** |
 |------------|-------------|
 | `200` | Rows returned. |
+| `202` | The location's data was not read within 24 s, as on a location never asked before: it is being prepared. Call again, unchanged, after the number of seconds in the body's `retry_after` (30), also given by the `Retry-After` header. The body is `{"status": "preparing", "retry_after": 30, "detail": "..."}`, not rows. |
 | `204` | No row in the requested range, for example `era5` days not yet published. The response has no body: check the status before parsing JSON. |
 | `400` | The request is valid but outside what the model serves: range too long, location or dates not covered, dates in the future or the past. Also returned for a valid aggregation the model does not serve, for example `icon_eu does not serve historical/hourly`. The `detail` field says what to change, for example `start must be <= end`. |
-| `401` | API key missing or invalid. |
+| `401` | Direct access only: API key missing or invalid. |
 | `422` | Malformed request: out-of-range value, unknown model or aggregation value, or a forecast asked from a history-only model. |
 | `500` | Internal error while reading the data. Contact support if it persists. |
 | `503` | The archive cannot be read for a moment. Retry after the number of seconds given in the `Retry-After` header. |
-| `504` | The request timed out (29 s). Can happen on the first long request at a new location; retry. |
+| `504` | The request timed out (29 s on direct access, 30 s through the EarthDaily API). Rare, since a request still reading after 24 s answers `202`; retry. |
+
+Answers through the EarthDaily API only:
+
+| **Status** | **Meaning** |
+|------------|-------------|
+| `403` | The EarthDaily API refused the request before calling WeatherFlow, with the body `{"message": "Forbidden"}`: access token missing, invalid or expired, or WeatherFlow not enabled for your organization. Exchange your API token again; contact support if a fresh access token is refused too. |
+| `429` | Your organization's usage capacity is reached. Call again once the time given in the `Retry-After` header has passed (an HTTP date or a number of seconds). |
 
 ## 📊 Performance and Accuracy
 
-- **Spatial resolution**: location resolved to a ~5 km cell; native model grids: ERA5 and IFS 0.25° (~28 km), ICON-EU ~7 km
+- **Spatial resolution**: location resolved to a ~5 km cell; native model grids: ERA5 and IFS 0.25° (~28 km); IFS HRES ~9 km for `ifs` hourly history, including the `ifs` rows of hourly `seamless`; ICON-EU ~7 km
 - **Coverage**: Global (`era5`, `ifs`, `seamless`); Europe only (`icon_eu`)
-- **Average Generation Time**: typically 1 to 2 s for a short range; up to about 20 s on the first request for a full year at a new location
+- **Average Generation Time**: typically 1 to 2 s for a short range; up to about 20 s on the first request for a full year at a new location. A request still reading after 24 s answers `202`: call again after the seconds it gives.
 
 ## 💼 Use Case and Product Integration
 

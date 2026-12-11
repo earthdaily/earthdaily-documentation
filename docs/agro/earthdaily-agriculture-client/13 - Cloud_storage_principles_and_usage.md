@@ -131,7 +131,7 @@ Three independent switches enable cloud storage, all default-off:
 | `[s3]` extra (`s3fs`, `fsspec`) | `pip install -e ".[s3]"` | not pulled by `[test]` or `[jupyter]` |
 | `[azure]` extra (`adlfs`, `fsspec`) | `pip install -e ".[azure]"` | not installed |
 | `[cloud]` extra (`s3` + `azure` together) | `pip install -e ".[cloud]"` | not installed |
-| `[cube]` extra (`xarray`, `zarr`, `rioxarray`) | `pip install -e ".[cube]"` | not installed |
+| `[cube]` extra (`xarray`, `zarr`, `rioxarray`) | `pip install -e ".[cube]"` (local stores); `".[cube,s3]"` / `".[cube,azure]"` / `".[cube,cloud]"` for remote stores | not installed |
 | `EDAGRO_LOG_CONSOLE_ONLY=1` | Process env | unset (file sink active) |
 
 If you don't flip any of them, your notebook does **exactly** what it did before this feature existed — no new dependencies, no new env vars, no new code paths. Verified by `TestExportResultsLocalRoundtrip` (byte-identical CSV round-trip) and `TestFinalizeExtractionLocal` in `tests/test_fs_helpers.py`.
@@ -420,10 +420,23 @@ Zarr belongs in this document rather than the export one because its whole advan
 Install the backend:
 
 ```bash
-pip install "earthdaily-agriculture[cube]"     # xarray, zarr, rioxarray
+pip install "earthdaily-agriculture[cube]"       # local stores: xarray, zarr, rioxarray
+pip install "earthdaily-agriculture[cube,s3]"    # + s3fs for s3:// stores
+pip install "earthdaily-agriculture[cube,azure]" # + adlfs for az:// stores ([cube,cloud] = both)
 ```
 
-`xarray` and `s3fs` are imported lazily, so the module costs nothing until you use it.
+`[cube]` alone has no object-storage backend. Opening or writing a remote store without one
+raises an `ImportError` that names the extra to install. `xarray` and the backend are
+imported lazily, so the module costs nothing until you use it.
+
+Backend settings go in `storage_options`, passed to fsspec as-is, for example a MinIO endpoint:
+
+```python
+store = ZarrStore(
+    "s3://bucket/prefix/cube.zarr",
+    storage_options={"client_kwargs": {"endpoint_url": "http://localhost:9000"}},
+)
+```
 
 ### Writing and appending
 
@@ -438,6 +451,10 @@ store.append(new_days, dim="date", group="weather")     # idempotent
 `append` deduplicates on the append dimension's coordinate, so re-running a day that is already
 present is a no-op rather than a duplicate. Writing to a named `group` means appending to one
 group never disturbs its siblings.
+
+`open()` returns `None` only when the store or group does not exist. Any other failure
+(credentials, network, a wrong endpoint) raises, and so does `append`, which would otherwise
+rebuild the group from the new slab alone and lose its history.
 
 ### Two things that will bite you
 

@@ -12,9 +12,9 @@ keywords:
   - wheat
 ---
 
-## Webinar and Video Series
+## Webinar and video series
 
-### Weekly Video Series
+### Weekly video series
 
 Join our Crop Analyst for Weekly Video Series where EarthDaily will review Global Crop Production estimates and the Vegetation and Weather data which are driving these estimates.
 
@@ -35,18 +35,15 @@ Join our Crop Analyst for Weekly Video Series where EarthDaily will review Globa
   * Weekly updates on all the production areas of the target crop with the latest estimated production numbers.
   * Highlights when our forecasts or conditions have changed recently or we differ from USDA
 
-
 Please check our Weekly Corn Video
 <!-- youtube: gWeW86-rKUc -->
 
 Please check our Weekly Wheat Video
 <!-- youtube: rcNgis46BYE -->
 
----
+## Weekly global reports
 
-## Weekly Global Reports
-
-### All Crops Global Report
+### All crops global report
 
 Our Weekly Global Report is a massive report which showcases all you would want to know about the production conditions of Corn, Soybeans, Wheat, Rapeseed/Canola, and Barley in the top 10 growing regions of the world. (USA, Canada, Brazil, Argentina, Australia, Europe, Russia, Ukraine, India, and China)
 
@@ -54,15 +51,13 @@ The Global Report includes Forecasted Yield and Production values as well as the
 
 [Download an example of our Weekly Global Report](../../assets/agro/commodities-intelligence/global-report-eng.pdf)
 
-### Crop Specific Reports
+### Crop specific reports
 
 Crop specific reports focus on a single target crop and all production areas.
 
 These reports include Forecasted Yield and Production values as well as the current vegetation, weather, and production maps and charts which are driving Forecasted Yields.
 
 [Download an example of our Weekly Wheat Report](../../assets/agro/commodities\_intelligence/Wheat Weekly.pdf)
-
----
 
 ## World in 10
 
@@ -72,9 +67,7 @@ This report provides a quick glance at current production conditions, highlighti
 
 [View an example of our World in 10 Report](https://sway.cloud.microsoft/dRzqvOjcSno2YDcL?ref=Link)
 
----
-
-## One on One Crop Analyst Calls
+## One on one crop analyst calls
 
 Talk directly with one of our Crop Analysts about how EarthDaily data is illustrating potential yield concerns.
 

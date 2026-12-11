@@ -14,74 +14,19 @@ keywords:
 This page is generated from the source docstrings by
 [`mkdocstrings`](https://mkdocstrings.github.io/) at build time — it always
 reflects the installed package. For *when to use* each analytic and worked
-examples, see the topical guides; this page is the parameter/return contract.
+examples, see the topical guides; these pages are the parameter/return contract.
 
-## Orchestration
+The reference is split by analytic family to keep each page light. Each class
+lists its public methods with their parameters and returns; source code and
+private helpers are left out. The source is in the
+[`earthdaily-agriculture` repository](https://github.com/earthdaily/earthdaily-agriculture).
 
-::: earthdaily.agriculture.services.workflow_manager.WorkflowManager
+## Sections
 
-::: earthdaily.agriculture.core.base_extractor.BaseExtractor
-
-## Foundational
-
-::: earthdaily.agriculture.extractors.coverage_function.CoverageExtractor
-
-::: earthdaily.agriculture.extractors.FLM_functions.FLMExtractor
-
-::: earthdaily.agriculture.extractors.VTS_functions.VegationTsExtractor
-
-::: earthdaily.agriculture.extractors.VTS_functions.MRTSExtractor
-
-::: earthdaily.agriculture.extractors.weather_functions.WeatherExtractor
-
-::: earthdaily.agriculture.extractors.cropid_functions.cropidExtractor
-
-::: earthdaily.agriculture.extractors.location_based_border_functions.LocationBasedBorderExtractor
-
-::: earthdaily.agriculture.extractors.zoning_functions.ZoningExtractor
-
-## Benchmark & warning
-
-::: earthdaily.agriculture.processors.processor_change_index_functions.ChangeIndexExtractor
-
-::: earthdaily.agriculture.processors.processor_inseason_monitoring_functions.InSeasonMonitoringExtractor
-
-::: earthdaily.agriculture.extractors.difference_functions.DifferenceExtractor
-
-## Crop development & stressors
-
-::: earthdaily.agriculture.processors.processor_disease_risk_functions.DiseaseExtractor
-
-::: earthdaily.agriculture.processors.processor_emergence_functions.EmergenceExtractor
-
-::: earthdaily.agriculture.processors.processor_greenness_functions.GreennessExtractor
-
-::: earthdaily.agriculture.processors.processor_harvest_functions.HarvestExtractor
-
-::: earthdaily.agriculture.processors.processor_plantedarea_functions.PlantedExtractor
-
-::: earthdaily.agriculture.extractors.gdd_functions.GDDExtractor
-
-::: earthdaily.agriculture.extractors.gdd_offset_functions.GDDOffsetExtractor
-
-## Sustainability
-
-::: earthdaily.agriculture.processors.processor_baresoil_function.BaresoilExtractor
-
-## Risk management
-
-::: earthdaily.agriculture.processors.processor_score_functions.HistoricalScoreExtractor
-
-::: earthdaily.agriculture.processors.processor_score_functions.InseasonScoreExtractor
-
-::: earthdaily.agriculture.processors.processor_zarc_functions.ZARCExtractor
-
-## Regional
-
-::: earthdaily.agriculture.extractors.regional_ts_extractor.RegionalExtractor
-
-## Entity & user management
-
-::: earthdaily.agriculture.services.entity_management.EntityManager
-
-::: earthdaily.agriculture.services.user_management.UserManager
+- **[Orchestration](15a%20-%20API_reference_orchestration.md)** — Workflow orchestration and the base class every extractor inherits from.
+- **[Foundational extractors](15b%20-%20API_reference_foundational.md)** — Coverage, field-level maps, vegetation time series, weather, CropID, field borders and zoning.
+- **[Benchmark and warning](15c%20-%20API_reference_benchmark_warning.md)** — Change index, in-season monitoring and difference processors.
+- **[Crop development and stressors](15d%20-%20API_reference_crop_development.md)** — Disease risk, emergence, greenness, harvest, planted area and growing degree days.
+- **[Sustainability and risk management](15e%20-%20API_reference_sustainability_risk.md)** — Bare soil detection, historical and in-season scores, and ZARC.
+- **[Regional](15f%20-%20API_reference_regional.md)** — Regional time-series extraction.
+- **[Entity and user management](15g%20-%20API_reference_entity_user_management.md)** — Entity, user and history management services.
